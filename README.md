@@ -2,6 +2,11 @@
 
 ProductSense turns small feedback samples into evidence-linked product opportunities and editable product requirements documents (PRDs). It supports explicit scope approval, review, revisions, version history, and Markdown/Word exports.
 
+
+## Contents
+
+[Problem and scope](#problem-and-scope) · [Implemented workflow](#implemented-workflow) · [Architecture and methodology](#architecture-and-methodology) · [Run locally](#run-locally) · [Evidence and limitations](#evidence-and-limitations) · [Attribution](#attribution) · [From a feedback sample to an approved requirement](#from-a-feedback-sample-to-an-approved-requirement)
+
 ## Problem and scope
 
 Feedback analysis often loses the connection between source reports and proposed requirements. This application retains feedback IDs through grouping, prioritization, and drafting. Its scores help navigate the supplied sample; they do not estimate market demand, revenue, or implementation effort.
@@ -45,3 +50,48 @@ The archived-demo API smoke test passed without provider calls: evidence groupin
 ## Attribution
 
 Maintained in Aditya Hambire's repository. Preserve the archive's MIT `LICENSE`, `NOTICE.md`, and feedback source URLs. Third-party reports and dependencies retain their authors' rights. Git history remains the record of repository contributions.
+
+## From a feedback sample to an approved requirement
+
+The central task is preserving the reasoning between a reported problem and a proposed change. A feedback row enters with an identifier and text. Grouping associates those identifiers with an opportunity, prioritization makes the sample support visible, and the approval step gives the reviewer a chance to correct scope before a document is written. The resulting PRD remains editable and exportable throughout review.
+
+```mermaid
+flowchart LR
+  A[CSV or saved feedback] --> B[Group evidence]
+  B --> C[Prioritize opportunities]
+  C --> D[Human scope approval]
+  D --> E[Draft PRD]
+  E --> F[Review and bounded revision]
+  F --> G[Version history and exports]
+  H[(SQLite sessions and checkpoints)] --- C
+  H --- F
+```
+
+### Evidence and prioritization mechanics
+
+`app/workflow.py::local_groups` uses supplied topics when present and otherwise checks keywords for export, text editing, sharing, and reliability. `app/analysis.py::prioritize_groups` computes `round(70 × sample_share + 30 × goal_keyword_overlap)`. The first term counts supporting rows within the uploaded sample. The second compares goal keywords with the supporting text. The score therefore changes with sample composition and the wording of the stated goal.
+
+`duplicates` identifies candidates through normalized string similarity or word-set overlap. It leaves every row available for review. Opportunity details retain source URLs, excerpts, dates and status where supplied, and expose conflicts and clarification questions. The model-generated path additionally checks that groups account for the original evidence IDs exactly once.
+
+### Approval, recovery and outputs
+
+The LangGraph checkpoint records progress at workflow boundaries. An approval interrupt holds execution until the user selects an existing opportunity. The main graph runs analysis, prioritization, approval, writing, review and completion, with a bounded automatic revision branch for Gemini mode. Separate scoped revision routes support later changes. Session storage records document versions alongside events, so exported text can be related to its saved origin.
+
+The credential-free smoke test exercises this path through the actual distributed ZIP and verifies evidence coverage, approval gating, saved history and both export formats. That is the demonstrated outcome of the public application path. PRD usefulness still depends on current source evidence and reviewer judgment.
+
+### Source map
+
+```text
+ProductSense-reviewed-app-source.zip
+  app/main.py          HTTP routes, request limits and exports
+  app/workflow.py      LangGraph stages and approval interrupt
+  app/analysis.py      similarity, support and scope aids
+  app/store.py         SQLite sessions, events and versions
+  app/changes.py       scoped revision approval and editing
+  app/provider.py      optional Gemini requests
+  static/              browser client
+  data/                attributed samples and saved examples
+tests/test_public_demo.py  repository-level archive smoke test
+```
+
+Further work can evaluate evidence-to-requirement support with a labeled review set, compare local and Gemini grouping on the same sample, and exercise interrupted-session recovery through the browser.
