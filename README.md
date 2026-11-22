@@ -1,14 +1,12 @@
 # ProductSense
 
-## Current application update — 10 November 2026
+Turn feedback into evidence-linked opportunities and editable PRDs, with scope approval and version history.
 
-The current reviewed source archive adds a selected-opportunity evidence ledger visible before approval; opening it does not approve or mutate scope. Requirements can be inspected with evidence and acceptance-criteria links, review flags, and version comparison. Research/dataset inspection is optional local mode only; public demo mode blocks those routes. Automated structural checks support human review but cannot prove that a cited source semantically supports a claim.
+Product decisions need a visible connection between a reported problem, the proposed scope and the requirements that follow. ProductSense carries feedback identifiers through grouping and prioritization, pauses for human approval, then creates a PRD that can be reviewed, revised and exported.
 
-The archive excludes raw research cases and issue text, private runtime databases and ledgers, author drafts, and credentials. The saved offline demo remains available without Gemini. ProductSense is a local application; no ProductSense public deployment is claimed. See `docs/VERIFICATION.md` for this update’s checks and limits.
+Before approval, a selected-opportunity ledger exposes the supporting evidence. Requirement and acceptance links, review flags and version comparisons help reviewers inspect the resulting document. The saved offline demo provides a credential-free way to explore the workflow.
 
-
-ProductSense turns small feedback samples into evidence-linked product opportunities and editable product requirements documents (PRDs). It supports explicit scope approval, review, revisions, version history, and Markdown/Word exports.
-
+[Run the offline demo](#run-locally) · [Workflow and architecture](#architecture-and-methodology) · [Technical report](docs/TECHNICAL_REPORT.md) · [Verification](docs/VERIFICATION.md)
 
 ## Contents
 
@@ -35,6 +33,12 @@ The reviewed application is distributed in [ProductSense-reviewed-app-source.zip
 
 Saved templates are examples, not newly generated AI outputs. Historical issues do not demonstrate current missing features. The code validates evidence IDs, but generated requirements still need human review.
 
+
+## Current application update — 10 November 2026
+
+The current reviewed source archive adds a selected-opportunity evidence ledger visible before approval; opening it does not approve or mutate scope. Requirements can be inspected with evidence and acceptance-criteria links, review flags, and version comparison. Research/dataset inspection is optional local mode only; public demo mode blocks those routes. Automated structural checks support human review but cannot prove that a cited source semantically supports a claim.
+
+The archive excludes raw research cases and issue text, private runtime databases and ledgers, author drafts, and credentials. The saved offline demo remains available without Gemini. ProductSense is a local application; no ProductSense public deployment is claimed. See `docs/VERIFICATION.md` for this update’s checks and limits.
 
 ## Architecture and methodology
 
