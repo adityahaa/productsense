@@ -1,0 +1,270 @@
+{
+  "id": "f8e3a1ad-d6d3-49d3-acc1-c2f6c914e3d0",
+  "status": "complete",
+  "mode": "demo",
+  "context": {
+    "product": "Excalidraw",
+    "goals": "Make sharing diagrams outside the editor more reliable.",
+    "deadline": "Not set — agree with the team",
+    "capacity": "Not estimated — validate with engineering"
+  },
+  "feedback": [
+    {
+      "id": "EX-1800",
+      "text": "Add a PDF export option alongside image and SVG downloads so diagrams can be shared as documents.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/1800",
+      "source_kind": "public_issue",
+      "topic": "Export and portability"
+    },
+    {
+      "id": "EX-1126",
+      "text": "Allow an individual word or selected portion of a text element to have a different color.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/1126",
+      "source_kind": "public_issue",
+      "topic": "Text editing"
+    },
+    {
+      "id": "EX-6426",
+      "text": "Make storage and real-time collaboration backends replaceable so self-hosted installations can use alternatives to Firebase and Socket.IO.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/6426",
+      "source_kind": "public_issue",
+      "topic": "Sharing and self-hosting"
+    },
+    {
+      "id": "EX-1972",
+      "text": "Offer SVG text as vector outlines because some viewers cannot load the external fonts and render the exported diagram incorrectly.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/1972",
+      "source_kind": "public_issue",
+      "topic": "Export and portability"
+    },
+    {
+      "id": "EX-6678",
+      "text": "Support richer text formatting so presentation authors can highlight selected passages and apply different styles within one text element.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/6678",
+      "source_kind": "public_issue",
+      "topic": "Text editing"
+    },
+    {
+      "id": "EX-8390",
+      "text": "In a local Docker installation, shared links open an empty board on other computers instead of joining the same real-time session; clearer setup guidance is needed.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/8390",
+      "source_kind": "public_issue",
+      "topic": "Sharing and self-hosting"
+    },
+    {
+      "id": "EX-6949",
+      "text": "Export a presentation to PDF so attendees can receive a copy after the presentation.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/6949",
+      "source_kind": "public_issue",
+      "topic": "Export and portability"
+    },
+    {
+      "id": "EX-1205",
+      "text": "Attach URL links to text or text-containing objects through a simple link action in the object controls.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/1205",
+      "source_kind": "public_issue",
+      "topic": "Text editing"
+    },
+    {
+      "id": "EX-3660",
+      "text": "Document how to run and configure a self-hosted collaboration server instead of leaving users to infer the setup from the application configuration.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/3660",
+      "source_kind": "public_issue",
+      "topic": "Sharing and self-hosting"
+    },
+    {
+      "id": "EX-182",
+      "text": "Provide an option to download a drawing in SVG format.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/182",
+      "source_kind": "public_issue",
+      "topic": "Export and portability"
+    },
+    {
+      "id": "EX-1010",
+      "text": "Keep text attached to its containing shape when moving the shape, avoiding the need to remember to select both elements.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/1010",
+      "source_kind": "public_issue",
+      "topic": "Text editing"
+    },
+    {
+      "id": "EX-2706",
+      "text": "Embedded shared diagrams allow edits that other viewers never see, and multiple embeds can show the same drawing; a read-only mode and reliable link loading would reduce confusion.",
+      "source_url": "https://github.com/excalidraw/excalidraw/issues/2706",
+      "source_kind": "public_issue",
+      "topic": "Sharing and self-hosting"
+    }
+  ],
+  "opportunities": [
+    {
+      "title": "Sharing and self-hosting",
+      "problem": "Reported needs concerning sharing and self-hosting. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-6426",
+        "EX-8390",
+        "EX-3660",
+        "EX-2706"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ],
+      "id": "OP-3",
+      "score": 36,
+      "confidence": "Limited — sample only",
+      "rationale": "4 of 12 supplied rows; 3 goal-keyword matches. Score = 70 × sample share + 30 × goal-keyword overlap. No effort, revenue or business impact estimate.",
+      "score_components": {
+        "sample_share": 0.3333333333333333,
+        "goal_keyword_overlap": 0.42857142857142855
+      }
+    },
+    {
+      "title": "Export and portability",
+      "problem": "Reported needs concerning export and portability. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-1800",
+        "EX-1972",
+        "EX-6949",
+        "EX-182"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ],
+      "id": "OP-1",
+      "score": 28,
+      "confidence": "Limited — sample only",
+      "rationale": "4 of 12 supplied rows; 1 goal-keyword matches. Score = 70 × sample share + 30 × goal-keyword overlap. No effort, revenue or business impact estimate.",
+      "score_components": {
+        "sample_share": 0.3333333333333333,
+        "goal_keyword_overlap": 0.14285714285714285
+      }
+    },
+    {
+      "title": "Text editing",
+      "problem": "Reported needs concerning text editing. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-1126",
+        "EX-6678",
+        "EX-1205",
+        "EX-1010"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ],
+      "id": "OP-2",
+      "score": 23,
+      "confidence": "Limited — sample only",
+      "rationale": "4 of 12 supplied rows; 0 goal-keyword matches. Score = 70 × sample share + 30 × goal-keyword overlap. No effort, revenue or business impact estimate.",
+      "score_components": {
+        "sample_share": 0.3333333333333333,
+        "goal_keyword_overlap": 0.0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "title": "Export and portability",
+      "problem": "Reported needs concerning export and portability. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-1800",
+        "EX-1972",
+        "EX-6949",
+        "EX-182"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ]
+    },
+    {
+      "title": "Text editing",
+      "problem": "Reported needs concerning text editing. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-1126",
+        "EX-6678",
+        "EX-1205",
+        "EX-1010"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ]
+    },
+    {
+      "title": "Sharing and self-hosting",
+      "problem": "Reported needs concerning sharing and self-hosting. Validate a current reproduction and the affected user segment before choosing a solution.",
+      "evidence_ids": [
+        "EX-6426",
+        "EX-8390",
+        "EX-3660",
+        "EX-2706"
+      ],
+      "assumptions": [
+        "Current demand, representativeness and implementation effort are unverified."
+      ]
+    }
+  ],
+  "selected_opportunity_id": "OP-1",
+  "corrections": "Validate keyboard-only access before release.",
+  "prd_markdown": "# Excalidraw PRD — Export and portability\n\nSaved sample / local template output. No model call was made. Proposed scope requires human review.\n\n## Problem statement\nReported needs concerning export and portability. Validate a current reproduction and the affected user segment before choosing a solution. [EX-1800] [EX-1972] [EX-6949] [EX-182]\n\nThe evidence describes reported needs. Historical public issues may already be resolved; reproduce the problem in the current product before committing. The sample cannot establish affected customer numbers, revenue, market demand, or business impact.\n\n## Target users\nAssumption: Diagram authors sharing drawings outside the editor. Validate this segment with interviews and current product observation. Issue authors are not a representative customer sample.\n\n## Goals\n- Proposed direction: a predictable export workflow that preserves the visible drawing.\n- User-supplied product goal: Make sharing diagrams outside the editor more reliable.\n- Make the selected user action understandable and recoverable. Validate fit with the goal before implementation.\n\n## Non-goals\n- Rebuilding the entire product or addressing every feedback theme in this release.\n- Promising revenue, retention, adoption, delivery dates, or engineering effort without evidence.\n- Adding unrelated integrations, permissions or infrastructure without a separate decision.\n\n## Proposed success metrics\n- Proposal: measure successful completion of the selected action divided by attempts in an agreed usability test. Baseline and target: unknown; establish before release.\n- Proposal: measure the rate of recoverable failures using consent-aware instrumentation. Baseline, target and observation window: to be agreed.\n- Proposal: collect task-completion feedback from the validated user segment. No customer numbers are available in this sample.\n\n## Requirements\n- R1 — Evidence-informed problem / proposed solution: Choose an export format, preview the result, and download the selected drawing. [EX-1800] [EX-1972] [EX-6949] [EX-182]\n- R2 — Proposal: show a clear error and recovery action for invalid inputs or unsupported states; preserve existing work.\n- R3 — Proposal: make the primary flow operable with keyboard controls, meaningful labels and visible focus.\n- R4 — Assumption: preserve compatibility with existing saved drawings; confirm the actual format and support policy with engineering.\n\n## User stories\n- As a member of the proposed target segment, I want a predictable export workflow that preserves the visible drawing, so I can complete the intended task without an unexplained workaround. Problem evidence: [EX-1800]; the solution is a proposal.\n- As a person encountering a failure, I want a useful recovery message so I can continue without losing my work. Proposal linked to R2.\n\n## Acceptance criteria\n- AC1 / R1 / Proposal: Given a drawing with text and shapes, when an author exports it in a supported format, then the downloaded file opens and contains the selected content.\n- AC2 / R2 / Proposal: Given an unsupported format or a failed export, when export is attempted, then the editor shows an actionable error and preserves the drawing.\n- AC3 / R3 / Proposal: Given keyboard-only navigation, when the primary action is reached and activated, then every control has a visible focus state, a programmatic label, and no focus trap.\n- AC4 / R4 / Assumption: Given an existing supported drawing fixture, when it is opened and saved through the new flow, then an automated comparison confirms its original content remains intact.\n- AC5 / R1 / Proposal: Given a cancelled action, when the user returns to editing, then the prior drawing and selection remain available.\n\n## Edge cases\n- Empty and very large drawings; mixed scripts and unavailable fonts; unsupported or malformed input.\n- Offline operation, repeated activation, cancellation, permissions mismatch and interrupted saving.\n- Validate which cases apply to the selected opportunity; defer unrelated cases explicitly.\n\n## Non-functional requirements\n- Proposal: preserve user work on failure; avoid sensitive data in logs.\n- Proposal: support keyboard and screen-reader use; verify with accessibility testing.\n- Proposal: establish a performance baseline on an agreed reference drawing and device before setting a latency target.\n- Assumption: use the product's existing browser support policy; confirm policy with the team.\n\n## Dependencies\n- Engineering discovery: current implementation, affected formats, existing tests and compatibility requirements.\n- Design review of controls and recovery states. Team capacity supplied by the user: Not estimated — validate with engineering\n- Deadline supplied by the user: Not set — agree with the team. Feasibility is unestimated; this is not a delivery commitment.\n\n## Risks\n- Historical requests may describe functionality now available. Mitigation: inspect current behavior and issue resolution before scope approval.\n- Small, selected public sample can misrepresent demand. Mitigation: validate with additional current evidence.\n- Compatibility and accessibility regressions. Mitigation: test agreed fixtures and assistive workflows before release.\n- Corrections may contradict the proposed scope. Resolve conflicts in human review before implementation.\n\n## Assumptions\n- Current demand, representativeness and implementation effort are unverified.\n- The proposed solution is a starting point, not proven customer demand or an engineering estimate.\n- Human corrections and constraints (verbatim, supplied by the approver):\n\n> Validate keyboard-only access before release.\n\nTreat these constraints as authoritative scope input after human review. Revise any generic proposal above that conflicts with them; this offline template cannot semantically reconcile arbitrary corrections.\n\n## Open questions\n- Can the team reproduce this problem in the current product? Which requests are already resolved?\n- Who is affected today, in what context, and what workaround do they use?\n- Which concrete user action and format belongs in the smallest release?\n- What baseline, success target, capacity and delivery date can the team validate?\n- Do the human corrections require removing or rewriting any requirement?\n\n## MVP scope\n- In: discover and reproduce the selected problem, validate one narrow proposed action, implement R1–R3 where applicable, and test the agreed acceptance cases.\n- Conditional: R4 only after confirming compatibility requirements.\n- Out: unrelated themes, unsupported business forecasts, and unvalidated expansion.\n- Release gate: human approval of this edited PRD, current evidence verification and engineering feasibility review.\n\n## Evidence register\n- [EX-1800](https://github.com/excalidraw/excalidraw/issues/1800) — Add a PDF export option alongside image and SVG downloads so diagrams can be shared as documents.\n- [EX-1972](https://github.com/excalidraw/excalidraw/issues/1972) — Offer SVG text as vector outlines because some viewers cannot load the external fonts and render the exported diagram incorrectly.\n- [EX-6949](https://github.com/excalidraw/excalidraw/issues/6949) — Export a presentation to PDF so attendees can receive a copy after the presentation.\n- [EX-182](https://github.com/excalidraw/excalidraw/issues/182) — Provide an option to download a drawing in SVG format.\n\nEvidence is linked to the reported problem, not proof that the proposed requirements solve it.\n",
+  "review": {
+    "issues": [
+      {
+        "severity": "warning",
+        "message": "Automated checks validate structure and citation IDs only. A human must check relevance, current evidence, feasibility, corrections and factual claims."
+      }
+    ],
+    "evidence_coverage": 1.0,
+    "requirements_count": 4,
+    "valid_evidence_ids": [
+      "EX-1800",
+      "EX-182",
+      "EX-1972",
+      "EX-6949"
+    ],
+    "human_reviewed": false,
+    "needs_revision": false
+  },
+  "events": [
+    {
+      "step": "Analysis",
+      "status": "running",
+      "message": "Grouping evidence. Feedback is treated as untrusted data."
+    },
+    {
+      "step": "Analysis",
+      "status": "complete",
+      "message": "3 problem groups grounded in 12 feedback rows. Rows are not people."
+    },
+    {
+      "step": "Prioritisation",
+      "status": "complete",
+      "message": "Compared sample support and lexical goal fit. Awaiting your opportunity choice and corrected assumptions."
+    },
+    {
+      "step": "Approval",
+      "status": "complete",
+      "message": "Opportunity explicitly approved by the user. Corrections recorded as human input."
+    },
+    {
+      "step": "PRD writer",
+      "status": "running",
+      "message": "Writing the approved scope with traceable evidence and explicit proposals."
+    },
+    {
+      "step": "Reviewer",
+      "status": "running",
+      "message": "Checking PRD structure, evidence references and unsupported claims."
+    },
+    {
+      "step": "Reviewer",
+      "status": "complete",
+      "message": "Found 1 review items. Human quality review remains required."
+    },
+    {
+      "step": "Complete",
+      "status": "complete",
+      "message": "Draft ready to edit and export. Review warnings before implementation."
+    }
+  ],
+  "error": null,
+  "calls_used": 0,
+  "revision_count": 0,
+  "sample_label": "Saved sample — demonstration, not a live agent run. Generated by the local LangGraph template workflow."
+}

@@ -3,3 +3,10 @@ __pycache__/
 .venv/
 .env
 runtime/
+
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+*.log
+public/

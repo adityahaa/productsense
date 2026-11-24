@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e41">
+  <meta name="description" content="Turn customer feedback into evidence-backed product priorities and an editable PRD. A local-first ProductSense workspace.">
+  <title>ProductSense — Evidence before instinct</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23123e41'/%3E%3Cpath d='M18 42V20h16a8 8 0 0 1 0 16H26' fill='none' stroke='%23ecf3d9' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='45' r='4' fill='%23e5ad77'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js?v=security-20261026" defer></script>
+  <link rel="stylesheet" href="/static/changes.css">
+  <script src="/static/changes.js?v=security-20261026" defer></script>
+  <script src="/static/trace.js?v=trace-20261101" defer></script>
+  <script src="/static/recovery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a href="#feedback" class="brand" aria-label="ProductSense home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M11 29V11h13a6.5 6.5 0 0 1 0 13h-7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="30" r="3" fill="#e5ad77"/></svg></span>
+        <span>Product<span class="brand-light">Sense</span></span>
+      </a>
+      <div class="workspace-label">YOUR WORKSPACE <span>LOCAL</span></div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <button id="start-over" class="sidebar-action" type="button">Start a new workspace <span aria-hidden="true">↗</span></button>
+        <div class="profile"><span class="avatar">P</span><div><strong>Personal workspace</strong><small>No account needed</small></div><span class="local-dot" title="Local workspace"></span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong id="breadcrumb-title">Feedback Explorer</strong></div><div class="topbar-meta"><span class="privacy-chip"><span class="local-dot"></span> Stored on this server</span></div></header>
+      <main id="main" tabindex="-1"><div class="initial-loading"><span class="spinner"></span><h1>Turn feedback into a clear product direction.</h1><p>Explore evidence, approve a scope, and create an editable PRD.</p><p role="status">Connecting to workspace services…</p></div></main>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">ProductSense needs JavaScript. Enable it in your browser and reload this page.</div></noscript>
+</body>
+</html>

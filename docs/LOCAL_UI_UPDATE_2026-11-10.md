@@ -1,0 +1,9 @@
+# Verified local update - 10 November 2026
+
+The attached Codex Ready source is the baseline. ProductSense remains a local FastAPI/LangGraph application. Added selected-opportunity evidence ledger preview before approval without recording approval. The ledger shows reported feedback, user constraints, questions and candidate warnings. Added optional local research dataset/saved-run inspection only when PRODUCTSENSE_RESEARCH_MODE=1; public-demo registration remains denied. Existing matrix, acceptance links, CSV export, scoped revision and version comparison retained. Added traceability retry. static/ remains canonical and public/ was rebuilt.
+
+Executed: frontend safety (12 assertions), recovery (3) and traceability hostile-string suites passed; 13 focused ledger/traceability/static tests passed. Historical verification exit0 with 717 study-v2 checksums matching. Manuscript numeric audit:65MATCH/0MISMATCH/9INFO. Further research/security/paper suite results recorded in HANDOFF. Local browser demonstrated demo -> analysis -> ledger before approval -> explicit approval/offline PRD -> traceability -> local research dataset. No Gemini calls, training or experiment reruns.
+
+Portfolio: only three ProductSense content objects/files changed in the checksum-pinned archive. Existing assets, other archive members and public PDF are byte unchanged. New six-page manuscript with author placeholders remains local. Portfolio check:18Astro files,0errors/0warnings/0hints;15pagesbuilt;64assetallowlist and82-file output audit passed. Publication/deployment status is recorded in HANDOFF after actual verification.
+
+Limitations: structural flags do not prove semantic support; old same-model study does not establish superiority. Prepared22case/sevenproductv3dataset has no new live comparison. Seeded-defect results are post-hoc amended, not held-out accuracy. pdflatex unavailable; no fresh TeX compilation claim. ProductSense is not deployed.

@@ -1,0 +1,12 @@
+'use strict';
+// Post-freeze UI recovery only; no generation prompts, ledger or study mutations.
+let analysisDirty=false,recoveredGroupKey='';
+const baseGroupEditor=groupEditor;
+groupEditor=function(){let html=baseGroupEditor();if(recoveredGroupKey!==groupDraftKey){recoveredGroupKey=groupDraftKey;const saved=storage.get('productsense-groups-'+groupDraftKey);if(saved){try{groupDraft=JSON.parse(saved);analysisDirty=true;html=baseGroupEditor();}catch{}}else analysisDirty=false;}return html;};
+const baseRenderChanges=renderChanges;
+renderChanges=function(){baseRenderChanges();if(!session)return;let fields={};try{fields=JSON.parse(storage.get('productsense-fields-'+session.id)||'{}');}catch{}for(const [id,value] of Object.entries(fields)){const field=document.getElementById(id);if(field&&field.type!=='checkbox')field.value=value;}if(fields.corrections!==undefined)corrections=fields.corrections;if(fields.clarification!==undefined)clarificationDraft=fields.clarification;const editor=document.querySelector('.change-panel .group-editor');if(editor&&analysisDirty)editor.parentElement.insertAdjacentHTML('afterbegin','<p class="review-note" role="status">Unsaved analysis recovered locally. Save analysis & recalculate before approving.</p>');};
+function rememberFields(e){if(!session)return;const t=e.target;const allowed=['corrections','clarification','revision-section','revision-request','revision-replacement','analysis-reason'];if(allowed.includes(t.id)||t.id?.startsWith('relation-')){let fields={};try{fields=JSON.parse(storage.get('productsense-fields-'+session.id)||'{}');}catch{}fields[t.id]=t.value;storage.set('productsense-fields-'+session.id,JSON.stringify(fields));}if(t.dataset.gfield||t.dataset.moveRow){analysisDirty=true;storage.set('productsense-groups-'+groupDraftKey,JSON.stringify(groupDraft));}}
+document.addEventListener('input',rememberFields);document.addEventListener('change',rememberFields);
+document.addEventListener('click',e=>{const action=e.target.closest('[data-change]')?.dataset.change;if(['split','merge','relation','remove-relation'].includes(action)){analysisDirty=true;storage.set('productsense-groups-'+groupDraftKey,JSON.stringify(groupDraft));}},false);
+document.addEventListener('click',e=>{if(e.target.closest('[data-action="approve"]')&&analysisDirty){e.preventDefault();e.stopImmediatePropagation();toast('Save analysis & recalculate before approving the edited scope.',true);}},true);
+window.addEventListener('beforeunload',e=>{if(analysisDirty){e.preventDefault();e.returnValue='';}});

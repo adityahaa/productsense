@@ -4,6 +4,8 @@
 
 ProductSense is a local FastAPI application with a browser interface, LangGraph orchestration, SQLite session/version persistence, and optional Gemini generation. The saved offline path works without an API key. Its workflow groups feedback, presents opportunities for review, requires explicit scope approval, drafts and reviews a PRD, and supports editing, scoped revisions, version history and Markdown/Word/CSV exports.
 
+The repository root contains the runnable application. The Windows launcher reuses a local virtual environment. Docker Compose uses loopback and a named SQLite volume. The Dockerfile defaults to the hosted saved demo.
+
 Before approval, a user can open a selected opportunity's evidence ledger. It separates reported feedback, user constraints, open questions and candidate warnings; opening it does not select/approve scope or create a PRD. The Evidence & Review screen exposes requirement-to-evidence and requirement-to-acceptance-criteria links, review flags and version comparison. An optional dataset/saved-run view is mounted only when PRODUCTSENSE_RESEARCH_MODE=1; public-demo mode denies research routes. The static folder is canonical and scripts/build_static.py rebuilds public assets.
 
 ## Evidence and safeguards

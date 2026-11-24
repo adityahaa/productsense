@@ -1,0 +1,1 @@
+"""ProductSense local application."""

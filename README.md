@@ -8,6 +8,8 @@ Before approval, a selected-opportunity ledger exposes the supporting evidence. 
 
 [Run the offline demo](#run-locally) · [Workflow and architecture](#architecture-and-methodology) · [Technical report](docs/TECHNICAL_REPORT.md) · [Verification](docs/VERIFICATION.md)
 
+![The offline Excalidraw demo showing three opportunities, the selected scope, and its evidence ledger](docs/opportunities.png)
+
 ## Contents
 
 [Problem and scope](#problem-and-scope) · [Implemented workflow](#implemented-workflow) · [Architecture and methodology](#architecture-and-methodology) · [Run locally](#run-locally) · [Evidence and limitations](#evidence-and-limitations) · [Attribution](#attribution) · [From a feedback sample to an approved requirement](#from-a-feedback-sample-to-an-approved-requirement)
@@ -18,7 +20,7 @@ Before approval, a selected-opportunity ledger exposes the supporting evidence. 
 Feedback analysis often loses the connection between source reports and proposed requirements. This application retains feedback IDs through grouping, prioritization, and drafting. Its scores help navigate the supplied sample; they do not estimate market demand, revenue, or implementation effort.
 
 
-The reviewed application is distributed in [ProductSense-reviewed-app-source.zip](ProductSense-reviewed-app-source.zip). Extract it before running commands. The archive contains the application, dependency lockfile, sample feedback, MIT license, and third-party notices. No verified public deployment is available.
+The application source is available directly in this repository. You can also download and extract [the Windows starter ZIP](ProductSense-reviewed-app-source.zip). The archive contains the application, dependency lockfile, sample feedback, MIT license, and third-party notices. No verified public deployment is available.
 
 
 ## Implemented workflow
@@ -34,7 +36,11 @@ The reviewed application is distributed in [ProductSense-reviewed-app-source.zip
 Saved templates are examples, not newly generated AI outputs. Historical issues do not demonstrate current missing features. The code validates evidence IDs, but generated requirements still need human review.
 
 
-## Current application update — 10 November 2026
+## Application updates
+
+The November 24 update places feedback beside the approval form, refreshes requirement links after edits, and keeps the workspace available for retry after temporary server failures. Mobile navigation fits all five screens on one row.
+
+### November 10
 
 The current reviewed source archive adds a selected-opportunity evidence ledger visible before approval; opening it does not approve or mutate scope. Requirements can be inspected with evidence and acceptance-criteria links, review flags, and version comparison. Research/dataset inspection is optional local mode only; public demo mode blocks those routes. Automated structural checks support human review but cannot prove that a cited source semantically supports a claim.
 
@@ -49,19 +55,17 @@ FastAPI serves a browser interface written in JavaScript/CSS. `app/workflow.py` 
 ## Run locally
 
 
-Use Python 3.11 or 3.12. Clone, extract, and open PowerShell in the extracted folder:
+On Windows, install Python 3.11 or 3.12, extract the starter ZIP and double-click **Start ProductSense.cmd**. It sets up the environment on first use and opens the workspace when the server is ready. Keep that terminal open while you work.
 
+If you use Git, run these PowerShell commands:
 
 ```powershell
 git clone https://github.com/adityahaa/productsense.git
 cd productsense
-Expand-Archive ProductSense-reviewed-app-source.zip -DestinationPath application
-cd application
-py -3.11 launch.py setup
-py -3.11 launch.py check
-py -3.11 launch.py start
+& '.\Start ProductSense.cmd'
 ```
 
+For a private Docker installation, run `docker compose up --build -d` from this folder. The named volume holds your saved workspaces and checkpoints. See [Quick start](QUICKSTART.md) for storage, stop/restart and hosting instructions.
 
 Open http://127.0.0.1:8001. The saved demo requires no API key. Optional Gemini settings are documented in the archive's `.env.example`; copy it privately to `.env`. Do not submit confidential or customer-identifying feedback. Provider availability and quota are external prerequisites.
 
@@ -106,7 +110,7 @@ The credential-free smoke test exercises this path through the actual distribute
 ### Source map
 
 ```text
-ProductSense-reviewed-app-source.zip
+Repository and downloadable application
   app/main.py          HTTP routes, request limits and exports
   app/workflow.py      LangGraph stages and approval interrupt
   app/analysis.py      similarity, support and scope aids

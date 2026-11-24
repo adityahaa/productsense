@@ -1,5 +1,14 @@
 # Verification record
 
+## Repository and Windows download, 24 November 2026
+
+On Windows with the existing Python 3.11 project environment, `python -m pytest -q tests` passed 20 tests. The archive smoke test runs in an isolated Python process, loads the downloaded source, and checks approval, zero provider calls, history, Markdown and Word exports. The three Node suites for rendering safety, recovery and traceability passed.
+
+From the Git checkout, run `python scripts/build_release.py --check` to compare each downloadable file with the release list and source. To update the download after an application change, run `python scripts/build_release.py` and commit the ZIP with the change.
+
+The Docker configuration is included. Image building and clean dependency installation remain unverified in this review.
+
+
 Review date: 10 November 2026 (Asia/Kolkata). This record describes the latest reviewed local source update; it does not represent live Gemini verification or a deployment test.
 
 ## Executed checks

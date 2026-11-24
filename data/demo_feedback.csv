@@ -1,0 +1,13 @@
+id,text,source_url,source_kind,topic
+EX-1800,Add a PDF export option alongside image and SVG downloads so diagrams can be shared as documents.,https://github.com/excalidraw/excalidraw/issues/1800,public_issue,Export and portability
+EX-1126,Allow an individual word or selected portion of a text element to have a different color.,https://github.com/excalidraw/excalidraw/issues/1126,public_issue,Text editing
+EX-6426,Make storage and real-time collaboration backends replaceable so self-hosted installations can use alternatives to Firebase and Socket.IO.,https://github.com/excalidraw/excalidraw/issues/6426,public_issue,Sharing and self-hosting
+EX-1972,Offer SVG text as vector outlines because some viewers cannot load the external fonts and render the exported diagram incorrectly.,https://github.com/excalidraw/excalidraw/issues/1972,public_issue,Export and portability
+EX-6678,Support richer text formatting so presentation authors can highlight selected passages and apply different styles within one text element.,https://github.com/excalidraw/excalidraw/issues/6678,public_issue,Text editing
+EX-8390,"In a local Docker installation, shared links open an empty board on other computers instead of joining the same real-time session; clearer setup guidance is needed.",https://github.com/excalidraw/excalidraw/issues/8390,public_issue,Sharing and self-hosting
+EX-6949,Export a presentation to PDF so attendees can receive a copy after the presentation.,https://github.com/excalidraw/excalidraw/issues/6949,public_issue,Export and portability
+EX-1205,Attach URL links to text or text-containing objects through a simple link action in the object controls.,https://github.com/excalidraw/excalidraw/issues/1205,public_issue,Text editing
+EX-3660,Document how to run and configure a self-hosted collaboration server instead of leaving users to infer the setup from the application configuration.,https://github.com/excalidraw/excalidraw/issues/3660,public_issue,Sharing and self-hosting
+EX-182,Provide an option to download a drawing in SVG format.,https://github.com/excalidraw/excalidraw/issues/182,public_issue,Export and portability
+EX-1010,"Keep text attached to its containing shape when moving the shape, avoiding the need to remember to select both elements.",https://github.com/excalidraw/excalidraw/issues/1010,public_issue,Text editing
+EX-2706,"Embedded shared diagrams allow edits that other viewers never see, and multiple embeds can show the same drawing; a read-only mode and reliable link loading would reduce confusion.",https://github.com/excalidraw/excalidraw/issues/2706,public_issue,Sharing and self-hosting

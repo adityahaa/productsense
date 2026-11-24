@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.lock.txt
+!app/
+!app/*.py
+!static/
+!static/*.js
+!static/*.css
+!static/index.html
+!data/
+!data/demo_feedback.csv
+!data/demo_feedback.json
