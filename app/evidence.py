@@ -13,6 +13,20 @@ def references(markdown):
                 yield part, match[2]
 
 
+def inference_claim(line, rid, source_ids):
+    """Keep literal UI labels such as [Delete] in the claim seen by the reviewer."""
+    def strip_reference(match):
+        label = match[1].strip().casefold()
+        ids = [key for key, _ in references(match[0])]
+        if (ids and all(key in source_ids for key in ids)) or label in {
+            'proposal', 'assumption', 'clarification', 'context', 'user constraint'
+        }:
+            return ''
+        return match[0]
+    claim = re.sub(r'\[([^\]\n]+)\](?:\([^\n)]*\))?', strip_reference, line)
+    return re.sub(r'^\s*[-* \t]*' + re.escape(rid) + r'\b[\s*:—.-]*', '', claim).strip()
+
+
 def requirements(markdown):
     result = []
     for line in markdown.splitlines():

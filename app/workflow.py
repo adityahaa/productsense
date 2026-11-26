@@ -1,6 +1,4 @@
-import re
 import sqlite3
-from collections import Counter
 from typing import TypedDict, Any
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
@@ -9,6 +7,8 @@ from .models import AnalysisOutput, DraftOutput, ReviewOutput
 from .prd import sample_prd, review_prd, REQUIRED_SECTIONS
 from .provider import GeminiProvider, ProviderFailure
 from .evidence import without_server_register
+from .config import local_model_dir
+from .local_evidence import suggested_groups, complete_link
 from .analysis import prioritize_groups, scope_checks
 from .evidence_ledger import build_ledger
 
@@ -32,32 +32,43 @@ class ProductState(TypedDict, total=False):
     clarification: str
 
 
-STOPWORDS = set('the a an and or to of for in on is are as with this that it be can from by so when user users'.split())
-
-
-def tokens(text):
-    return set(re.findall(r'[a-z]{3,}', text.lower())) - STOPWORDS
-
-
 def local_groups(feedback):
-    """Small-sample lexical retrieval/grouping; no embeddings or network."""
-    groups = {}
+    """Respect curated demo topics. Derive custom themes from the supplied reports."""
+    grouped = {}
+    uploaded = []
     for row in feedback:
-        if row.get('topic'):
-            title = row['topic']
+        if row.get("topic"):
+            grouped.setdefault(row["topic"], []).append(row)
         else:
-            text = row['text'].lower()
-            title = next((name for name, words in [
-                ('Export and portability', ('export', 'pdf', 'svg', 'download')),
-                ('Text editing', ('text', 'font', 'formatting', 'label')),
-                ('Sharing and self-hosting', ('share', 'sharing', 'collaborat', 'hosting', 'docker')),
-                ('Reliability and recovery', ('error', 'crash', 'lost', 'fail')),
-            ] if any(word in text for word in words)), 'Other reported needs')
-        groups.setdefault(title, []).append(row)
+            uploaded.append(row)
+    by_id = {r["id"]: r for r in uploaded}
+    groups = list(grouped.items())
+    method = "Saved demo topic."
+    clusters = []
+    if uploaded:
+        folder = local_model_dir("minilm","PRODUCTSENSE_LOCAL_ENCODER_DIR")
+        method = "Local wording-based grouping. Related reports may appear separately."
+        if folder:
+            from .embeddings import load_encoder, slot
+            try:
+                with slot:
+                    scores = load_encoder(folder).similarities(uploaded)
+                clusters = complete_link(uploaded,scores,.55)
+                method = "Local sentence-embedding suggestions (MiniLM). Inspect group membership before approval."
+            except (ImportError, OSError, ValueError, RuntimeError):
+                method = "Wording-based fallback. The optional encoder or its input window was unavailable."
+        if not clusters:
+            clusters = suggested_groups(uploaded)
+    for ids in clusters:
+        rows = [by_id[i] for i in ids]
+        text = " ".join(rows[0]["text"].split())
+        title = text if len(text) <= 88 else text[:85].rsplit(" ", 1)[0] + "…"
+        groups.append((title, rows))
     return [{'title': title, 'problem': 'Reported needs concerning ' + title.lower() + '. Validate a current reproduction and the affected user segment before choosing a solution.',
              'evidence_ids': [row['id'] for row in rows],
+             'grouping_method': method if not rows[0].get('topic') else 'Saved demo topic.',
              'assumptions': ['Current demand, representativeness and implementation effort are unverified.']}
-            for title, rows in groups.items()]
+            for title, rows in groups]
 
 
 class Workflow:
@@ -111,25 +122,6 @@ class Workflow:
         opportunities=prioritize_groups(state['groups'],state['feedback'],state['context'])
         self.store.event(state['id'],'Prioritisation','Compared sample support and lexical goal fit. Recommendations are advisory; awaiting approval.')
         return self.persist(state,{'opportunities':opportunities})
-
-    def legacy_prioritize(self, state):
-        goals = tokens(state['context']['goals'])
-        records = {r['id']: r for r in state['feedback']}
-        opportunities = []
-        for i, group in enumerate(state['groups'], 1):
-            ids = group['evidence_ids']
-            words = tokens(' '.join(records[rid]['text'] for rid in ids))
-            overlap = len(goals & words) / max(len(goals), 1)
-            share = len(ids) / len(records)
-            # Transparent navigation aid, not a claimed value/effort/ROI estimate.
-            score = round(100 * (0.7 * share + 0.3 * overlap))
-            opportunities.append({**group, 'id': f'OP-{i}', 'score': score,
-                'confidence': 'Limited — sample only',
-                'rationale': f'{len(ids)} of {len(records)} supplied rows; {len(goals & words)} goal-keyword matches. Score = 70 × sample share + 30 × goal-keyword overlap. No effort, revenue or business impact estimate.',
-                'score_components': {'sample_share': share, 'goal_keyword_overlap': overlap}})
-        opportunities.sort(key=lambda x: (-x['score'], x['id']))
-        self.store.event(state['id'], 'Prioritisation', 'Compared sample support and lexical goal fit. Awaiting your opportunity choice and corrected assumptions.')
-        return self.persist(state, {'opportunities': opportunities})
 
     def approve(self, state):
         decision = interrupt({'message': 'Choose an opportunity and correct assumptions before PRD writing.',

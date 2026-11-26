@@ -1,3 +1,5 @@
 # Third-party and data notices
 
 MIT covers project-authored application code only. Dependencies retain their own licences; installation uses the pinned requirements. Public Excalidraw sample rows are short paraphrases of historical GitHub issue reports, with original source URLs preserved in data/demo_feedback.json. Original reports and third-party marks retain their authors rights. Public accessibility is not a blanket licence grant. Saved PRDs are labelled examples/proposals and are not customer facts. No historical research archives, private assessments or databases are distributed here.
+
+Optional local model installation fetches pinned quantized artifacts from the Xenova conversions of MobileBERT MNLI, MiniLM-L6-v2 and (benchmark only) DistilBERT MNLI on Hugging Face. The model weights are downloaded separately. See [MobileBERT](https://huggingface.co/Xenova/mobilebert-uncased-mnli), [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) and [DistilBERT](https://huggingface.co/Xenova/distilbert-base-uncased-mnli) for upstream provenance. The quotation checker is reused from the supplied ProductSense reference archive, evaluation/span_validation.py.

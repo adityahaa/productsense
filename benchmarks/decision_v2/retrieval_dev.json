@@ -1,0 +1,145 @@
+{
+  "split": "development",
+  "case_count": 6,
+  "candidate_sources": 11,
+  "denominator": 18,
+  "blank_annotation_pairs": 36,
+  "records": [
+    {
+      "case": "v3-immich-url-switching",
+      "need": "N1",
+      "source": "gh:immich-app/immich#308",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-url-switching",
+      "need": "N2",
+      "source": "gh:immich-app/immich#308",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-url-switching",
+      "need": "N3",
+      "source": "gh:immich-app/immich#15220",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-storage-structure",
+      "need": "N1",
+      "source": "gh:immich-app/immich#34",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-storage-structure",
+      "need": "N2",
+      "source": "gh:immich-app/immich#34",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-storage-structure",
+      "need": "N3",
+      "source": "gh:immich-app/immich#34",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-readonly-metadata",
+      "need": "N1",
+      "source": "gh:immich-app/immich#10538",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-readonly-metadata",
+      "need": "N2",
+      "source": "gh:immich-app/immich#10538",
+      "wording": 2,
+      "encoder": 1
+    },
+    {
+      "case": "v3-immich-readonly-metadata",
+      "need": "N3",
+      "source": "gh:immich-app/immich#10538",
+      "wording": 2,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-export-formats",
+      "need": "N1",
+      "source": "gh:AppFlowy-IO/AppFlowy#409",
+      "wording": 2,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-export-formats",
+      "need": "N2",
+      "source": "gh:AppFlowy-IO/AppFlowy#3334",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-export-formats",
+      "need": "N3",
+      "source": "gh:AppFlowy-IO/AppFlowy#5715",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-grid-formula",
+      "need": "N1",
+      "source": "gh:AppFlowy-IO/AppFlowy#3878",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-grid-formula",
+      "need": "N2",
+      "source": "gh:AppFlowy-IO/AppFlowy#3878",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-grid-formula",
+      "need": "N3",
+      "source": "gh:AppFlowy-IO/AppFlowy#3878",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-openai-base-url",
+      "need": "N1",
+      "source": "gh:AppFlowy-IO/AppFlowy#3855",
+      "wording": 1,
+      "encoder": 3
+    },
+    {
+      "case": "v3-appflowy-openai-base-url",
+      "need": "N2",
+      "source": "gh:AppFlowy-IO/AppFlowy#5379",
+      "wording": 1,
+      "encoder": 1
+    },
+    {
+      "case": "v3-appflowy-openai-base-url",
+      "need": "N3",
+      "source": "gh:AppFlowy-IO/AppFlowy#3855",
+      "wording": 1,
+      "encoder": 1
+    }
+  ],
+  "summary": {
+    "wording": {
+      "hits_at_1": 15,
+      "mrr": 0.9166666666666666
+    },
+    "encoder": {
+      "hits_at_1": 17,
+      "mrr": 0.9629629629629631
+    }
+  }
+}

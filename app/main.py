@@ -220,7 +220,12 @@ def create_app(data_dir: Path | None = None, *, public_demo: bool = False, servi
                         headers={'Content-Disposition': 'attachment; filename="productsense-workspace.json"'})
 
     install_changes(app,store,workflow,get,mutation_lock)
-    install_traceability(app,store,get)
+    from .config import local_model_dir
+    nli_folder = None if public_demo else local_model_dir('mobilebert','PRODUCTSENSE_LOCAL_NLI_DIR')
+    if nli_folder:
+        from .nli import install_nli
+        install_nli(app, get, nli_folder)
+    install_traceability(app,store,get, nli_enabled=bool(nli_folder))
     install_traceability_csv(app,get)
     install_ledger_route(app,get)
     research_available = install_research(app, public_demo)

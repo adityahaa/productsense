@@ -10,3 +10,7 @@
 .trace-info{color:#475569}
 
 .ledger-preview {margin:1rem 0;padding:.85rem 1rem;border:1px solid #b9ccca;border-radius:8px;background:#f7faf9}.ledger-preview summary {cursor:pointer;color:#164a49;font-weight:650}.ledger-preview .card {margin-top:.8rem;padding:1rem}.ledger-preview summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.source-inspection summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.source-inspection[open] { min-width: 15rem; max-width: 34rem; }
+.source-inspection blockquote { margin: .5rem 0; padding-left: .7rem; border-left: 3px solid currentColor; overflow-wrap: anywhere; }
+.source-inspection h4, .source-inspection p { margin: .55rem 0; }

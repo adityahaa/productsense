@@ -24,3 +24,7 @@ Review date: 10 November 2026 (Asia/Kolkata). This record describes the latest r
 No new Gemini calls, study reruns, paper compilation, independent human scoring, or ProductSense cloud/deployment tests were performed. Structural checks do not establish semantic citation support or PRD quality. The optional research view depends on prepared local data that is deliberately excluded from the public app archive.
 
 The checks above were run in the complete local extraction of ProductSense_Codex_Ready.zip. They are not all rerunnable from the privacy-filtered GitHub application archive because prepared research data and some full-project fixtures are intentionally excluded. This record is verification evidence, not a complete research reproduction bundle.
+
+## Local CPU inference milestone
+
+See [evaluation and denominators](../EVALUATION.md), [development checkpoint](../DEVELOPMENT_LOG.md) and [release limitations](../LIMITATIONS.md) for the November 2026 local release. The benchmark uses actual CPU inference. The saved offline draft remains a template.

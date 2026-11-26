@@ -42,6 +42,8 @@ def sample_prd(state):
     title = opportunity['title']
     lower = title.lower()
     key = 'export' if any(w in lower for w in ('export', 'portability')) else 'text' if 'text' in lower else 'sharing' if any(w in lower for w in ('sharing', 'hosting', 'collaboration')) else 'general'
+    if any(r.get('source_kind') == 'uploaded_feedback' for r in state['feedback']):
+        key = 'general'
     user, solution, action, ac1, ac2 = SPECS[key]
     ids = opportunity['evidence_ids']
     refs = ' '.join(f'[{rid}]' for rid in ids)
@@ -52,7 +54,7 @@ def sample_prd(state):
     evidence = '\n'.join(f"- [{r['id']}]({r['source_url']}) — {r['text']}" if r.get('source_url') else f"- [{r['id']}] — Uploaded row; no external source supplied. {r['text']}" for r in state['feedback'] if r['id'] in ids)
     return f'''# {context['product']} PRD — {title}
 
-Saved sample / local template output. No model call was made. Proposed scope requires human review.
+Saved sample / local template output. No generative model was called for this draft. Proposed scope requires human review.
 
 ## Problem statement
 Evidence (reported need, not independently verified current behaviour): {opportunity['problem']} {refs}
@@ -81,7 +83,7 @@ Assumption: {user}. Validate this segment with interviews and current product ob
 - R1 — Evidence-informed problem / proposed solution: {action} {refs}
 - R2 — Proposal: show a clear error and recovery action for invalid inputs or unsupported states; preserve existing work.
 - R3 — Proposal: make the primary flow operable with keyboard controls, meaningful labels and visible focus.
-- R4 — Assumption: preserve compatibility with existing saved drawings; confirm the actual format and support policy with engineering.
+- R4 — Assumption: preserve compatibility with existing saved work; confirm the actual format and support policy with engineering.
 
 ## User stories
 - As a member of the proposed target segment, I want {solution}, so I can complete the intended task without an unexplained workaround. Problem evidence: {first}; the solution is a proposal.
@@ -91,18 +93,18 @@ Assumption: {user}. Validate this segment with interviews and current product ob
 - AC1 / R1 / Proposal: {ac1}
 - AC2 / R2 / Proposal: {ac2}
 - AC3 / R3 / Proposal: Given keyboard-only navigation, when the primary action is reached and activated, then every control has a visible focus state, a programmatic label, and no focus trap.
-- AC4 / R4 / Assumption: Given an existing supported drawing fixture, when it is opened and saved through the new flow, then an automated comparison confirms its original content remains intact.
-- AC5 / R1 / Proposal: Given a cancelled action, when the user returns to editing, then the prior drawing and selection remain available.
+- AC4 / R4 / Assumption: Given an existing supported fixture, when it is opened and saved through the new flow, then an automated comparison confirms its original content remains intact.
+- AC5 / R1 / Proposal: Given a cancelled action, when the user returns to editing, then the prior saved state remain available.
 
 ## Edge cases
-- Empty and very large drawings; mixed scripts and unavailable fonts; unsupported or malformed input.
+- Empty, oversized, unsupported or malformed input. Check applicability with the PM.
 - Offline operation, repeated activation, cancellation, permissions mismatch and interrupted saving.
 - Validate which cases apply to the selected opportunity; defer unrelated cases explicitly.
 
 ## Non-functional requirements
 - Proposal: preserve user work on failure; avoid sensitive data in logs.
 - Proposal: support keyboard and screen-reader use; verify with accessibility testing.
-- Proposal: establish a performance baseline on an agreed reference drawing and device before setting a latency target.
+- Proposal: establish a performance baseline on an agreed reference task and device before setting a latency target.
 - Assumption: use the product's existing browser support policy; confirm policy with the team.
 
 ## Dependencies
@@ -112,7 +114,7 @@ Assumption: {user}. Validate this segment with interviews and current product ob
 
 ## Risks
 - Historical requests may describe functionality now available. Mitigation: inspect current behavior and issue resolution before scope approval.
-- Small, selected public sample can misrepresent demand. Mitigation: validate with additional current evidence.
+- Small, selected feedback sample can misrepresent demand. Mitigation: validate with additional current evidence.
 - Compatibility and accessibility regressions. Mitigation: test agreed fixtures and assistive workflows before release.
 - Corrections may contradict the proposed scope. Resolve conflicts in human review before implementation.
 

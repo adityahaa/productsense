@@ -1,0 +1,110 @@
+[
+ [
+  "A",
+  "The auditor needs to download invoices as a CSV file.",
+  "The auditor wants invoice downloads in CSV format.",
+  "entailment"
+ ],
+ [
+  "A",
+  "The auditor needs to download invoices as a CSV file.",
+  "The auditor must never download invoices as a CSV file.",
+  "contradiction"
+ ],
+ [
+  "A",
+  "The auditor needs to download invoices as a CSV file.",
+  "The auditor needs invoice downloads in PDF format.",
+  "neutral"
+ ],
+ [
+  "B",
+  "The owner wants deleted files to remain recoverable for seven days.",
+  "The owner wants a seven-day recovery window for deleted files.",
+  "entailment"
+ ],
+ [
+  "B",
+  "The owner wants deleted files to remain recoverable for seven days.",
+  "The owner wants every deleted file to become immediately unrecoverable.",
+  "contradiction"
+ ],
+ [
+  "B",
+  "The owner wants deleted files to remain recoverable for seven days.",
+  "Guests want a recovery window of seven days.",
+  "neutral"
+ ],
+ [
+  "C",
+  "People should be able to mute email alerts without muting text messages.",
+  "People need independent controls for email and text alerts.",
+  "entailment"
+ ],
+ [
+  "C",
+  "People should be able to mute email alerts without muting text messages.",
+  "Muting email alerts must always mute text messages as well.",
+  "contradiction"
+ ],
+ [
+  "C",
+  "People should be able to mute email alerts without muting text messages.",
+  "Email alerts should be delivered every hour.",
+  "neutral"
+ ],
+ [
+  "D",
+  "When the network is unavailable, the app must keep drafts on the device.",
+  "The app needs to retain drafts locally while offline.",
+  "entailment"
+ ],
+ [
+  "D",
+  "When the network is unavailable, the app must keep drafts on the device.",
+  "When the network is unavailable the app must discard every local draft.",
+  "contradiction"
+ ],
+ [
+  "D",
+  "When the network is unavailable, the app must keep drafts on the device.",
+  "Offline drafts should be encrypted with a hardware key.",
+  "neutral"
+ ],
+ [
+  "E",
+  "Only the project owner may approve an expense.",
+  "A person who does not own the project must not approve an expense.",
+  "entailment"
+ ],
+ [
+  "E",
+  "Only the project owner may approve an expense.",
+  "Every project viewer may approve expenses even if they do not own the project.",
+  "contradiction"
+ ],
+ [
+  "E",
+  "Only the project owner may approve an expense.",
+  "The project owner needs a weekly expense report.",
+  "neutral"
+ ],
+ [
+  "F",
+  "Archived tasks should disappear from the default list but remain searchable.",
+  "Search should still find archived tasks.",
+  "entailment"
+ ],
+ [
+  "F",
+  "Archived tasks should disappear from the default list but remain searchable.",
+  "Search must exclude all archived tasks.",
+  "contradiction"
+ ],
+ [
+  "F",
+  "Archived tasks should disappear from the default list but remain searchable.",
+  "Archived tasks should disappear from the default list within 50 milliseconds.",
+  "neutral"
+ ]
+]

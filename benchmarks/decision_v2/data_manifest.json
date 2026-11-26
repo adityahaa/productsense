@@ -1,0 +1,443 @@
+{
+  "Software Engineering NLI.txt": {
+    "bytes": 375786996,
+    "sha256": "86925919e046bc552750fa0c182c879cecd847323afe3787e4cf19444651a2e6",
+    "header": [
+      "gold_label",
+      "sentence1_binary_parse",
+      "sentence2_binary_parse",
+      "sentence1_parse",
+      "sentence2_parse",
+      "sentence1",
+      "sentence2",
+      "captionID",
+      "pairID",
+      "label1",
+      "label2",
+      "label3",
+      "label4",
+      "label5"
+    ],
+    "labels": {
+      "entailment": 184238,
+      "contradiction": 183778,
+      "neutral": 183409,
+      "((Penetration": 2,
+      "(ROOT": 598,
+      "((Firewalls)": 2,
+      "(Process": 12,
+      "((Encryption)": 2,
+      "((Rollback": 14,
+      "((": 592,
+      "to": 3,
+      "((Regression": 10,
+      "((Load": 10,
+      "((Integration": 12,
+      "((Unit": 16,
+      "((Test": 4,
+      "((Boundary": 4,
+      "((Random": 4,
+      "((Serverless": 40,
+      "((Malware": 4,
+      "((Database": 12,
+      "((Cybersecurity)": 4,
+      "((A": 6,
+      "((Zero-day": 4,
+      "((Automated": 12,
+      "neutral(": 1,
+      "(": 4,
+      "entailment(": 1,
+      "((Continuous": 12,
+      "((Manual": 10,
+      "((Blue-green": 22,
+      "ontradiction": 2,
+      "((Immutable": 10,
+      "((Feature": 10,
+      "((Canary": 10,
+      "((Service-oriented": 2,
+      "((API": 2,
+      "-": 782
+    },
+    "tab_field_counts": {
+      "1": 4881,
+      "10": 8,
+      "14": 548701,
+      "5": 30,
+      "4": 40
+    },
+    "unique_full_lines": 549398
+  },
+  "Requirements Engineering NLI.xlsx": {
+    "bytes": 337913,
+    "sha256": "aea4e2db5fe0b7d38a0d777587bdcb7994b7cb65b8bfa24960c1361063a2e26e",
+    "sheets": {
+      "README": {
+        "nonempty_rows": 7,
+        "first_nonempty_row_cells": 1
+      },
+      "task3-project2": {
+        "nonempty_rows": 66,
+        "first_nonempty_row_cells": 5
+      },
+      "task3-project6": {
+        "nonempty_rows": 96,
+        "first_nonempty_row_cells": 4
+      },
+      "task3-project10": {
+        "nonempty_rows": 70,
+        "first_nonempty_row_cells": 4
+      },
+      "task3-conflicts-p2-p6-p10": {
+        "nonempty_rows": 42,
+        "first_nonempty_row_cells": 5
+      },
+      "task3-Broker-All": {
+        "nonempty_rows": 46,
+        "first_nonempty_row_cells": 1
+      },
+      "task3-conflicts-Broker": {
+        "nonempty_rows": 14,
+        "first_nonempty_row_cells": 4
+      },
+      "task3-ETCS-GOLD": {
+        "nonempty_rows": 65,
+        "first_nonempty_row_cells": 2
+      },
+      "task3-ETCS-GOLD-Conflict": {
+        "nonempty_rows": 35,
+        "first_nonempty_row_cells": 4
+      },
+      "task3-Library-Gold": {
+        "nonempty_rows": 110,
+        "first_nonempty_row_cells": 2
+      },
+      "task3-Library-Gold-Conflict": {
+        "nonempty_rows": 21,
+        "first_nonempty_row_cells": 4
+      },
+      "task3-Coffee-GOLD": {
+        "nonempty_rows": 22,
+        "first_nonempty_row_cells": 2
+      },
+      "task3-Coffee-GOLD-Conflict": {
+        "nonempty_rows": 30,
+        "first_nonempty_row_cells": 4
+      },
+      "task1-class-description": {
+        "nonempty_rows": 13,
+        "first_nonempty_row_cells": 4
+      },
+      "task1-raw-data": {
+        "nonempty_rows": 626,
+        "first_nonempty_row_cells": 3
+      },
+      "task1-data-nli": {
+        "nonempty_rows": 6733,
+        "first_nonempty_row_cells": 1
+      },
+      "task2-raw-data": {
+        "nonempty_rows": 132,
+        "first_nonempty_row_cells": 2
+      }
+    }
+  },
+  "Requirements Engineering NLI README.txt": {
+    "bytes": 1024,
+    "sha256": "4c938efa45c908f393ccd233cdd769aff75224b7cc24707110834929546f9a5a"
+  },
+  "Bilingual App Reviews Mining.zip": {
+    "bytes": 587250,
+    "sha256": "73ca82bd37eab6cdb6f7cfcfae118e86cb504343412f0bc55a940424b2969ee6",
+    "tables": {
+      "dataset/for_classification/Garmin Connect.en.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1971,
+        "languages": {
+          "en": 2000
+        },
+        "labels": {
+          "irrelevant": 1232,
+          "problem_report": 557,
+          "feature_request": 182,
+          "feature_request+problem_report": 29
+        }
+      },
+      "dataset/for_classification/Garmin Connect.fr.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1836,
+        "languages": {
+          "fr": 2000
+        },
+        "labels": {
+          "problem_report": 735,
+          "irrelevant": 1051,
+          "feature_request+problem_report": 38,
+          "feature_request": 176
+        }
+      },
+      "dataset/for_classification/Huawei Health.en.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1967,
+        "languages": {
+          "en": 2000
+        },
+        "labels": {
+          "problem_report": 821,
+          "irrelevant": 764,
+          "feature_request": 357,
+          "feature_request+problem_report": 56,
+          "": 2
+        }
+      },
+      "dataset/for_classification/Huawei Health.fr.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1772,
+        "languages": {
+          "fr": 2000
+        },
+        "labels": {
+          "irrelevant": 817,
+          "problem_report": 797,
+          "feature_request": 339,
+          "feature_request+problem_report": 47
+        }
+      },
+      "dataset/for_classification/Samsung Health.en.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1959,
+        "languages": {
+          "en": 2000
+        },
+        "labels": {
+          "feature_request": 507,
+          "irrelevant": 990,
+          "problem_report": 485,
+          "feature_request+problem_report": 18
+        }
+      },
+      "dataset/for_classification/Samsung Health.fr.csv": {
+        "rows": 2000,
+        "columns": [
+          "data",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 1696,
+        "languages": {
+          "fr": 2000
+        },
+        "labels": {
+          "problem_report": 457,
+          "irrelevant": 1047,
+          "feature_request": 460,
+          "feature_request+problem_report": 36
+        }
+      },
+      "dataset/for_clustering/Garmin Connect/feature_request.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "fr": 100,
+          "en": 100
+        },
+        "labels": {
+          "feature_request+problem_report": 32,
+          "feature_request": 168
+        }
+      },
+      "dataset/for_clustering/Garmin Connect/problem_report.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "fr": 100,
+          "en": 100
+        },
+        "labels": {
+          "problem_report": 190,
+          "feature_request+problem_report": 10
+        }
+      },
+      "dataset/for_clustering/Huawei Health/feature_request.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "en": 100,
+          "fr": 100
+        },
+        "labels": {
+          "feature_request": 177,
+          "feature_request+problem_report": 23
+        }
+      },
+      "dataset/for_clustering/Huawei Health/problem_report.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "fr": 100,
+          "en": 100
+        },
+        "labels": {
+          "problem_report": 192,
+          "feature_request+problem_report": 8
+        }
+      },
+      "dataset/for_clustering/Samsung Health/feature_request.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "en": 101,
+          "fr": 99
+        },
+        "labels": {
+          "feature_request": 195,
+          "feature_request+problem_report": 5
+        }
+      },
+      "dataset/for_clustering/Samsung Health/problem_report.csv": {
+        "rows": 200,
+        "columns": [
+          "data",
+          "ground_truth",
+          "score",
+          "thumbsUpCount",
+          "problem_report",
+          "feature_request",
+          "irrelevant",
+          "ori_lang",
+          "app"
+        ],
+        "unique_normalized": 200,
+        "languages": {
+          "fr": 100,
+          "en": 100
+        },
+        "labels": {
+          "problem_report": 192,
+          "feature_request+problem_report": 8
+        }
+      }
+    }
+  },
+  "ProductSense_Codex_Ready by claude.zip": {
+    "bytes": 5569835,
+    "sha256": "16a75356fd83c7e48c58038bf89383f59c1c314b89e59814dbba3cdfbd03d8ed",
+    "members": 1251,
+    "crc_ok": true,
+    "reference_hashes": {
+      "productsense/evaluation/span_validation.py": "cc4dc5e2318ea78463dccf97b00e0b29997bc31cd4de080be09550f1f8916972",
+      "productsense/evaluation/metrics.py": "8f7f92ff9a92d3f8dcc79e95d175cf5c70e1fddb1df8feaddea50a2635eb2752",
+      "productsense/research/study_v3/dataset/cases.json": "13f8d2c2249102049129bde4a5c5ab36c9e693ca8effdd28fcc57c9b2fb45981",
+      "productsense/research/study_v3/dataset/sources.json": "8ad7a7f9be71f269777968b8f1ca47a7384723c809a5f5ae516d6c2c1ccc1df1"
+    }
+  }
+}

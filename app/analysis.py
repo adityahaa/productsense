@@ -51,7 +51,7 @@ def prioritize_groups(groups,rows,context):
     for i,group in enumerate(groups,1):
         ids=group['evidence_ids']; overlap=len(goals & words(' '.join(byid[r]['text'] for r in ids)))/max(1,len(goals));share=len(ids)/len(rows)
         result.append({**group,'id':group.get('id') or f'OP-{i}','score':round(70*share+30*overlap),
-            'confidence':'Limited — reviewable sample only','rationale':f'{len(ids)} of {len(rows)} rows. Score = 70 × sample share + 30 × goal-keyword overlap; no effort or impact estimate.',
+            'confidence':'Limited — reviewable sample only','rationale':f'{len(ids)} of {len(rows)} rows. Score = 70 × sample share + 30 × goal-keyword overlap; no effort or impact estimate.' + (' ' + group['grouping_method'] if group.get('grouping_method') else ''),
             'score_components':{'sample_share':share,'goal_keyword_overlap':overlap},
             'details':opportunity_details(group,rows,context)})
     return sorted(result,key=lambda o:(-o['score'],o['id']))

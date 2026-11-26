@@ -1,0 +1,266 @@
+{
+  "sample": "Constructed development examples, six premises with three related claims each.",
+  "sha256": "848ebac35c526e6818dad8dfe9a9cb1f2e3a202865af8171ab04fb69ac961db6",
+  "order": [
+    "entailment",
+    "contradiction",
+    "neutral"
+  ],
+  "conditions": {
+    "lexical": {
+      "setup_seconds": 6.00004568696022e-07,
+      "median_pair_ms": 0.04364998312667012,
+      "max_pair_ms": 0.26240001898258924,
+      "predictions": [
+        "entailment",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "entailment",
+        "neutral",
+        "neutral",
+        "entailment"
+      ],
+      "abstentions": 0,
+      "metrics": {
+        "entailment": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.36363636363636365,
+          "support": 6.0
+        },
+        "contradiction": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4,
+          "support": 6.0
+        },
+        "neutral": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 6.0
+        },
+        "accuracy": 0.3888888888888889,
+        "macro avg": {
+          "precision": 0.41111111111111115,
+          "recall": 0.38888888888888884,
+          "f1-score": 0.3878787878787879,
+          "support": 18.0
+        },
+        "weighted avg": {
+          "precision": 0.41111111111111115,
+          "recall": 0.3888888888888889,
+          "f1-score": 0.38787878787878793,
+          "support": 18.0
+        }
+      },
+      "confusion": [
+        [
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "mobilebert": {
+      "setup_seconds": 3.9734102000365965,
+      "median_pair_ms": 16.456499986816198,
+      "max_pair_ms": 48.3642999897711,
+      "predictions": [
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "contradiction",
+        "neutral",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "abstentions": 0,
+      "metrics": {
+        "entailment": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "contradiction": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 6.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7666666666666666,
+          "support": 18.0
+        },
+        "weighted avg": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7666666666666667,
+          "support": 18.0
+        }
+      },
+      "confusion": [
+        [
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "distilbert": {
+      "setup_seconds": 0.4777062999783084,
+      "median_pair_ms": 13.872799987439066,
+      "max_pair_ms": 30.693700013216585,
+      "predictions": [
+        "entailment",
+        "contradiction",
+        "neutral",
+        "entailment",
+        "contradiction",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "abstentions": 0,
+      "metrics": {
+        "entailment": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1-score": 0.6,
+          "support": 6.0
+        },
+        "contradiction": {
+          "precision": 0.625,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.7142857142857143,
+          "support": 6.0
+        },
+        "neutral": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "accuracy": 0.7222222222222222,
+        "macro avg": {
+          "precision": 0.7361111111111112,
+          "recall": 0.7222222222222223,
+          "f1-score": 0.7158730158730159,
+          "support": 18.0
+        },
+        "weighted avg": {
+          "precision": 0.7361111111111112,
+          "recall": 0.7222222222222222,
+          "f1-score": 0.7158730158730159,
+          "support": 18.0
+        }
+      },
+      "confusion": [
+        [
+          3,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

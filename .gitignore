@@ -10,3 +10,4 @@ runtime/
 *.db*
 *.log
 public/
+models-local/

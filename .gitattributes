@@ -2,3 +2,5 @@
 *.cmd text eol=crlf
 *.zip binary
 *.png binary
+# Preserve the exact bytes hashed in the executed development benchmark.
+benchmarks/decision_v2/pilot.json -text whitespace=cr-at-eol

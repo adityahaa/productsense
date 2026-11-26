@@ -36,3 +36,6 @@ assert.ok(out.includes('0 of 1') && out.includes('traceability.csv') && out.incl
 run(`session=null`); assert.ok(run('traceScreen()').includes('Start with a feedback sample'));
 run(`session={id:'s',prd_markdown:'',feedback:[]}`); assert.ok(run('traceScreen()').includes('Generate a PRD first'));
 console.log('Traceability screen assertions passed (hostile strings escaped, empty states, no network).');
+
+const inspected = run("sourceFitView({nli_enabled:true, citations:[{id:'<img>',match:{excerpt:'<script>',start:0,end:8},warnings:['<svg>'],quotations:[{quote:'<i>',tier:'none',start:null}]}],alternative:null})");
+assert.ok(inspected.includes('Check with local model') && !/<(img|script|svg|i)>/.test(inspected));

@@ -34,3 +34,17 @@ The Docker build reads an explicit allowlist. The archive and image omit .env, r
 ## Vercel status
 
 The current full app requires durable SQLite files and a long-running process for background jobs. A Vercel Functions release still needs the shared database, durable LangGraph checkpoints, job execution and isolation tests wired together. Uploading the static folder alone cannot run the API. See the [Vercel runtimes documentation](https://vercel.com/docs/functions/runtimes).
+
+## Optional local models
+
+The upgraded workspace on this laptop already has both models. For a new ZIP extraction, run the launcher once to install Python dependencies, stop the app, and run these commands in PowerShell from the extracted folder.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -c requirements.lock.txt -r requirements-nli.txt
+.\.venv\Scripts\python.exe benchmarks/decision_v2/fetch_models.py models-local --models mobilebert minilm
+.\.venv\Scripts\python.exe launch.py start --open-browser
+```
+
+The models directory holds about 50 MB of quantized weights plus tokenizer files. The CPU packages require additional disk space. First installation needs internet. Then use **Saved sample / local template** with your own CSV. After approval, go to **Traceability**, expand **Inspect source fit** and select **Check with local model**. A one-click launch can reuse these installed files on future visits. The document draft in this mode comes from the local template. Both grouping and citation checking can run model inference.
+
+For an interview walkthrough, use the synthetic data/interview_feedback.csv file. Upload the three invoice/password reports, compare the suggested groups and approve invoice scope with a correction. Edit R1 to cite the password report for an invoice requirement. Inspect the other suggested source, correct the citation and reverse the action using “never.” Compare the original sentence with the model suggestion, then export Markdown and Word.

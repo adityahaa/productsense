@@ -16,7 +16,7 @@ async function loadTrace(key){
 
 const SEV={error:'error',warning:'warning',info:'info'};
 function flagList(flags){
-  return flags.length?'<ul class="trace-flags">'+flags.map(f=>`<li class="trace-${esc(SEV[f.severity]||'info')}" title="${esc(f.message)}"><strong>${esc(f.code)}</strong> &mdash; ${esc(f.message)}</li>`).join('')+'</ul>':'<span class="tiny muted">No flags</span>';
+  return flags.length?'<ul class="trace-flags">'+flags.map(f=>`<li class="trace-${esc(SEV[f.severity]||'info')}" title="${esc(f.message)}"><strong>${esc(f.code)}</strong> &mdash; ${esc(f.message)}</li>`).join('')+'</ul>':'<span class="tiny muted">No structural flags</span>';
 }
 function evidenceLinks(list){
   return list.length?list.map(c=>c.known?`<a href="#evidence/${esc(encodeURIComponent(c.id))}">${esc(c.id)}</a>`:`<span class="trace-error" title="Not in supplied feedback">${esc(c.id)}?</span>`).join(', '):'<span class="tiny muted">none</span>';
@@ -46,7 +46,7 @@ function traceScreen(){
   if(traceLoading||traceKey!==key)return html+empty('Loading traceability','Reading the saved PRD and evidence.');
   if(traceError||!traceData)return html+empty('Traceability unavailable',esc(traceError||'No data.'))+'<button type="button" id="retry-trace">Retry traceability</button>';
   const m=traceData, s=m.summary;
-  const rows=m.requirements.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td>${esc(r.text)}</td><td><span class="pill neutral">${esc(r.provenance)}</span>${r.provenance_labels.length?'<br><small>'+r.provenance_labels.map(esc).join(', ')+'</small>':''}</td><td>${evidenceLinks(r.evidence)}</td><td>${r.acceptance.length?r.acceptance.map(a=>esc(a.id)+(a.given_when_then?'':' (no GWT)')).join(', '):'<span class="trace-error">none</span>'}</td><td>${flagList(r.flags)}</td></tr>`).join('');
+  const rows=m.requirements.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td>${esc(r.text)}</td><td><span class="pill neutral">${esc(r.provenance)}</span>${r.provenance_labels.length?'<br><small>'+r.provenance_labels.map(esc).join(', ')+'</small>':''}</td><td>${evidenceLinks(r.evidence)}<details class="source-inspection" data-review-id="${esc(r.id)}"><summary>Inspect source fit</summary><div aria-live="polite"></div></details></td><td>${r.acceptance.length?r.acceptance.map(a=>esc(a.id)+(a.given_when_then?'':' (no GWT)')).join(', '):'<span class="trace-error">none</span>'}</td><td>${flagList(r.flags)}</td></tr>`).join('');
   return html+`<section class="card"><div class="card-header"><div><h2>Requirement-to-evidence matrix</h2><p>${esc(s.notice)}</p></div><a class="btn btn-secondary" href="/api/sessions/${esc(session.id)}/traceability.csv">&darr; CSV</a></div>
   <div class="review-metrics"><div class="review-metric"><strong>${s.with_valid_evidence_id} of ${s.requirements}</strong><span>cite a supplied evidence ID</span></div><div class="review-metric"><strong>${s.labelled_proposal_assumption_or_constraint_only}</strong><span>labelled only (proposal/assumption/constraint)</span></div><div class="review-metric"><strong>${s.without_provenance}</strong><span>without provenance</span></div><div class="review-metric"><strong>${s.without_linked_acceptance}</strong><span>without linked acceptance</span></div></div>
   <div class="trace-scroll"><table class="trace-table"><thead><tr><th>ID</th><th>Requirement</th><th>Provenance</th><th>Evidence</th><th>Acceptance</th><th>Flags</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No numbered requirements found.</td></tr>'}</tbody></table></div>
@@ -101,3 +101,50 @@ function researchPanel(){
 }
 
 document.addEventListener('click',e=>{if(e.target.id==='retry-trace'){traceKey='';traceError='';render();}});
+
+function sourceFitView(result) {
+  const excerpt = m => m ? '<blockquote>'+esc(m.excerpt)+'</blockquote><small>Characters '+esc(m.start)+'–'+esc(m.end)+' (end exclusive) in supplied text</small>' : '';
+  const citations = result.citations.map(c => '<h4>Cited source '+esc(c.id)+'</h4>'+excerpt(c.match)
+    +c.warnings.map(w => '<p class="trace-warning">'+esc(w)+'</p>').join('')
+    +(result.nli_enabled ? '<p><button type="button" class="btn btn-secondary" data-check-nli="'+esc(c.id)+'">Check with local model</button></p><p aria-live="polite"></p>' : '')
+    +(c.quotations || []).map(q => '<p>Quotation “'+esc(q.quote)+'” · '+esc(q.tier)
+      +(q.start == null ? '' : ' ('+esc(q.start)+'–'+esc(q.end)+')')+'</p>').join('')).join('');
+  const alt = result.alternative;
+  return '<p>Local wording check · human review pending</p>'+ (citations || '<p>No supplied source cited. Check whether this is a proposal or a constraint.</p>')
+    +(alt ? '<h4>Other source to inspect · '+esc(alt.id)+'</h4>'+excerpt(alt) : '')
+    +'<p class="tiny muted">Similar wording can point to a different actor, intent or outcome. Check the original report before changing the citation.</p>';
+}
+
+document.addEventListener('toggle', async event => {
+  const details = event.target;
+  if (!details.matches?.('.source-inspection') || !details.open || details.dataset.loaded) return;
+  const out = details.querySelector('[aria-live]');
+  details.dataset.loaded = 'loading';
+  out.textContent = 'Reading saved evidence…';
+  try {
+    const path = '/api/sessions/'+encodeURIComponent(session.id)+'/requirements/'+encodeURIComponent(details.dataset.reviewId)+'/evidence-review';
+    const result = await api(path);
+    out.innerHTML = sourceFitView(result);
+    details.dataset.loaded = 'yes';
+  } catch(error) {
+    delete details.dataset.loaded;
+    out.textContent = error.message+' Close and reopen to retry.';
+  }
+}, true);
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest?.('[data-check-nli]');
+  if (!button) return;
+  const status = button.parentElement.nextElementSibling;
+  const rid = button.closest('details').dataset.reviewId;
+  const messages = {entailment:'The model suggests support.', contradiction:'The model suggests a contradiction.',
+    neutral:'The model found insufficient evidence.', abstain:'No verdict. The pair is empty or exceeds the model input limit.'};
+  status.textContent = 'Comparing the saved requirement and cited source on this computer…';
+  button.disabled = true;
+  try {
+    const url = '/api/sessions/'+encodeURIComponent(session.id)+'/requirements/'+encodeURIComponent(rid)+'/nli/'+encodeURIComponent(button.dataset.checkNli);
+    const result = await api(url, {method:'POST'});
+    status.textContent = (messages[result.label] || 'No verdict.')+' '+result.model+'. Check each part yourself before approving.';
+  } catch(error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+});

@@ -15,7 +15,7 @@ def release_files():
             raise ValueError(f"Invalid release path: {name}")
         # Keep the download identical across Windows and Unix checkouts.
         data = path.read_bytes()
-        if path.suffix != ".png":
+        if path.suffix != ".png" and name != "benchmarks/decision_v2/pilot.json":
             data = data.replace(b"\r\n", b"\n")
         files[name] = data.replace(b"\n", b"\r\n") if name.endswith(".cmd") else data
     return files

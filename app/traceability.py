@@ -193,7 +193,7 @@ def compare_versions(old_md, new_md, feedback):
             'note': 'Stable requirement IDs are compared by ID; text similarity >= .85 suggests renumbering. Review changes manually; scope sections need renewed approval.'}
 
 
-def install_traceability(app, store, get):
+def install_traceability(app, store, get, *, nli_enabled=False):
     """Read-only routes; ownership is enforced by the /api/sessions/{sid}/... visitor middleware."""
     from fastapi import HTTPException
 
@@ -205,6 +205,30 @@ def install_traceability(app, store, get):
         context = current.get('context') or {}
         extra = [str(v) for v in context.values() if isinstance(v, str)] + [current.get('corrections') or '']
         return requirement_matrix(current['prd_markdown'], current['feedback'], extra)
+
+    @app.get('/api/sessions/{sid}/requirements/{rid}/evidence-review')
+    def evidence_review(sid: str, rid: str):
+        from .evidence import inference_claim
+        from .local_evidence import LocalIndex
+        from .span_validation import locate
+        current = get(sid)
+        body = without_server_register(current.get('prd_markdown') or '')
+        records = [line for key,line in requirement_records(body) if key == rid]
+        if not records:
+            raise HTTPException(404, 'Requirement not found in the saved PRD.')
+        if len(records) != 1:
+            raise HTTPException(409, 'This requirement ID occurs more than once. Give each requirement its own ID and save.')
+        line = records[0]
+        index = LocalIndex(current['feedback'])
+        cited = [key for key,_ in references(line) if key in index.sources]
+        claim = inference_claim(line, rid, index.sources)
+        result = index.inspect(claim, cited)
+        quotes = re.findall(r'["“]([^"“”\n]{2,400})["”]', claim)
+        for item in result['citations']:
+            source = index.sources[item['id']]
+            item['quotations'] = [dict(quote=q, **locate(q, source, fuzzy_diagnostic=False)) for q in quotes]
+        result['nli_enabled'] = nli_enabled
+        return result
 
     @app.get('/api/sessions/{sid}/versions/compare')
     def versions_compare(sid: str, a: int | None = None, b: int | None = None):

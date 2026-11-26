@@ -10,6 +10,12 @@ Before approval, a selected-opportunity ledger exposes the supporting evidence. 
 
 ![The offline Excalidraw demo showing three opportunities, the selected scope, and its evidence ledger](docs/opportunities.png)
 
+## Local decision intelligence milestone · November 2026
+
+Upload a CSV to group reports using an optional on-device MiniLM encoder. After scope approval, open **Traceability → Inspect source fit** to compare each saved requirement with a cited excerpt, inspect quotation offsets, or find another source to review. **Check with local model** runs a MobileBERT second opinion on one requirement and one citation. Both models work offline after installation. Missing model files leave the wording checks and local draft template usable.
+
+[Windows model setup](QUICKSTART.md#optional-local-models) · [Actual evaluation](EVALUATION.md) · [Architecture](ARCHITECTURE.md) · [Data inventory](DATASETS.md) · [Limitations](LIMITATIONS.md) · [Development log](DEVELOPMENT_LOG.md)
+
 ## Contents
 
 [Problem and scope](#problem-and-scope) · [Implemented workflow](#implemented-workflow) · [Architecture and methodology](#architecture-and-methodology) · [Run locally](#run-locally) · [Evidence and limitations](#evidence-and-limitations) · [Attribution](#attribution) · [From a feedback sample to an approved requirement](#from-a-feedback-sample-to-an-approved-requirement)

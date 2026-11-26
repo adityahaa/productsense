@@ -31,3 +31,8 @@ def provider_settings():
 def gemini_ready():
     s = provider_settings()
     return bool(s['api_key'] and s['confirmed'] and s['public_data'] and s['model'] in FREE_MODELS)
+
+def local_model_dir(alias, variable):
+    configured = os.getenv(variable)
+    path = ROOT / (configured or Path('models-local',alias))
+    return str(path) if configured or (path/'model_quantized.onnx').is_file() else None
