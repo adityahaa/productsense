@@ -1,0 +1,12 @@
+{
+  "curated": {
+    "entailment": 14,
+    "neutral": 2,
+    "contradiction": 2
+  },
+  "alternative": {
+    "neutral": 8,
+    "contradiction": 6,
+    "entailment": 4
+  }
+}

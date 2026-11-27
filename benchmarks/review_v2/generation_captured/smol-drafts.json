@@ -1,0 +1,16 @@
+{
+  "model": "smol",
+  "case": "drafts",
+  "prompt": "<|im_start|>system\nWrite a concise complete PRD for this approved test scope. Use one Markdown ## heading per section in this order: Problem, Users, Goals, Non-goals, Success metrics, Requirements, Stories, Acceptance criteria, Edge cases, Non-functional requirements, Dependencies, Risks, Assumptions, Open questions, MVP scope. Link each numbered requirement R1, R2 to [F1] or [F2] or label Proposal. Write AC1 (R1) and AC2 (R2) with observable outcomes. Keep information gaps explicit. Do not invent numbers or present suggestions as facts.<|im_end|>\n<|im_start|>user\nEvidence:\nF1: Travelers lose a draft when the connection drops.\nF2: A draft should stay on this device until I choose to send it.\nApproved scope: Preserve the local draft. No automatic upload. No storage duration has been agreed.<|im_end|>\n<|im_start|>assistant\n",
+  "output": "## Problem\n\nTravelers lose a draft when the connection drops.\n\n## Users\n\nThe user is a traveler who needs to send a draft to a recipient.\n\n## Goals\n\nThe user wants to send a draft to a recipient.\n\n## Non-goals\n\nThe user does not want to send a draft to a recipient.\n\n## Success metrics\n\nThe user receives a draft and sends it to a recipient.\n\n## Requirements\n\nThe device should be able to send a draft to a recipient.\n\n## Stories\n\nThe device should be able to send a draft to a recipient.\n\n## Acceptance criteria\n\nThe device should be able to send a draft to a recipient.\n\n## Edge cases\n\nThe device should be able to send a draft to a recipient.\n\n## Non-functional requirements\n\nThe device should be able to send a draft to a recipient.\n\n## Dependencies\n\nThe device should be able to send a draft to a recipient.\n\n## Risks\n\nThe device should be able to send a draft to a recipient.\n\n## Assumptions\n\nThe device should be able to send a draft to a recipient.\n\n## Open questions\n\nWhat happens if the device fails to send a draft to a recipient?\n\n## MVP scope\n\nThe device should be able to send a draft to a recipient.\n\n## Conclusion\n\nThe device should be able to send a draft to a recipient. [end of text]\n\n\n",
+  "measurements": {
+    "elapsed_seconds": 11.34,
+    "characters": 1205,
+    "exact_headings": 15,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  }
+}

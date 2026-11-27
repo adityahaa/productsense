@@ -1,0 +1,16 @@
+{
+  "model": "smol",
+  "case": "invoices",
+  "prompt": "<|im_start|>system\nWrite a concise complete PRD for this approved test scope. Use one Markdown ## heading per section in this order: Problem, Users, Goals, Non-goals, Success metrics, Requirements, Stories, Acceptance criteria, Edge cases, Non-functional requirements, Dependencies, Risks, Assumptions, Open questions, MVP scope. Link each numbered requirement R1, R2 to [F1] or [F2] or label Proposal. Write AC1 (R1) and AC2 (R2) with observable outcomes. Keep information gaps explicit. Do not invent numbers or present suggestions as facts.<|im_end|>\n<|im_start|>user\nEvidence:\nF1: The auditor wants to download invoices in CSV format.\nF2: The analyst needs column headers in downloaded invoice records.\nApproved scope: CSV only. Exclude PDF; do not specify a latency target.<|im_end|>\n<|im_start|>assistant\n",
+  "output": "",
+  "measurements": {
+    "elapsed_seconds": 20.47,
+    "characters": 0,
+    "exact_headings": 0,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  }
+}

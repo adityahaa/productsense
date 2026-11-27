@@ -72,6 +72,11 @@ const assert = require('node:assert/strict');
     await details.getByText(/Different negation wording/).waitFor();
     await details.getByRole('button',{name:'Check with local model'}).click();
     const output=await details.getByText(/quantized CPU/).innerText();
+    await details.locator('[data-clauses]').click();
+    await details.getByText(/Model suggestion:/).waitFor();
+    await details.locator('[name=rationale]').fill('Synthetic QA: confirm the intended invoice action.');
+    await details.getByText('Save review',{exact:true}).click();
+    await details.getByText(/Review saved for version/).waitFor();
     await shot('06-local-model');
     await page.setViewportSize({width:390,height:844});
     for (const tab of ['feedback','opportunities','editor','evidence','traceability']) {

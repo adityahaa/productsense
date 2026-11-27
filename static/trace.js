@@ -32,10 +32,11 @@ function ledgerCard(L){
 function compareCard(C){
   if(!C||C.available===false)return `<section class="card"><div class="card-header"><div><h2>Version comparison</h2></div></div><p class="tiny muted">At least two saved versions are needed. Edit or revise the PRD to create another.</p></section>`;
   const ids=a=>a.length?a.map(esc).join(', '):'none';
+  const impact=(C.criteria_impact||[]).map(a=>'<li><strong>'+esc(a.id)+'</strong> · '+esc(a.requirements.join(', '))+' · '+esc(a.reason)+'<details><summary>Inspect criterion</summary><p>'+esc(a.before||'Previously absent')+'</p><p>'+esc(a.after||'Removed')+'</p></details></li>').join('');
   const changed=C.changed.map(c=>`<li><strong>${esc(c.id)}</strong>${c.text_changed?' text changed':''}${c.evidence_added.length?'; evidence added: '+ids(c.evidence_added):''}${c.evidence_removed.length?'; evidence removed: '+ids(c.evidence_removed):''}${c.acceptance_added.length||c.acceptance_removed.length?'; acceptance links changed':''}${c.new_flags.length?'; new flags: '+ids(c.new_flags):''}</li>`).join('');
   return `<section class="card"><div class="card-header"><div><h2>Version comparison</h2><p>Version ${esc(C.from.id)} (${esc(C.from.origin)}) to ${esc(C.to.id)} (${esc(C.to.origin)}). Scope changes need renewed approval.</p></div></div>
   <p>Added: ${ids(C.added)} &middot; Removed: ${ids(C.removed)} &middot; Unchanged: ${C.unchanged.length}</p>${C.possible_renumbering.length?'<p>Possible renumbering: '+C.possible_renumbering.map(r=>esc(r.from)+' &rarr; '+esc(r.to)).join(', ')+'</p>':''}
-  ${changed?'<ul>'+changed+'</ul>':'<p class="tiny muted">No requirement-level changes.</p>'}</section>`;
+  ${changed?'<ul>'+changed+'</ul>':'<p class="tiny muted">No requirement-level changes.</p>'}${impact?'<h3>Acceptance criteria to revisit</h3><ul>'+impact+'</ul>':''}</section>`;
 }
 function traceScreen(){
   let html=intro('05 / Traceability','Requirement traceability','Requirement-to-evidence matrix with candidate flags. A cited ID or shared vocabulary does not prove the source supports the requirement.')+workflow()+banners();
@@ -110,7 +111,7 @@ function sourceFitView(result) {
     +(c.quotations || []).map(q => '<p>Quotation “'+esc(q.quote)+'” · '+esc(q.tier)
       +(q.start == null ? '' : ' ('+esc(q.start)+'–'+esc(q.end)+')')+'</p>').join('')).join('');
   const alt = result.alternative;
-  return '<p>Local wording check · human review pending</p>'+ (citations || '<p>No supplied source cited. Check whether this is a proposal or a constraint.</p>')
+  return '<p>Local wording check</p>'+ (citations || '<p>No supplied source cited. Check whether this is a proposal or a constraint.</p>')
     +(alt ? '<h4>Other source to inspect · '+esc(alt.id)+'</h4>'+excerpt(alt) : '')
     +'<p class="tiny muted">Similar wording can point to a different actor, intent or outcome. Check the original report before changing the citation.</p>';
 }
@@ -125,6 +126,9 @@ document.addEventListener('toggle', async event => {
     const path = '/api/sessions/'+encodeURIComponent(session.id)+'/requirements/'+encodeURIComponent(details.dataset.reviewId)+'/evidence-review';
     const result = await api(path);
     out.innerHTML = sourceFitView(result);
+    if (result.reviews_enabled && typeof mountDecisionReview === 'function') {
+      await mountDecisionReview(out,path.replace(/evidence-review$/, ''),result.nli_enabled);
+    }
     details.dataset.loaded = 'yes';
   } catch(error) {
     delete details.dataset.loaded;

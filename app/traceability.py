@@ -188,12 +188,26 @@ def compare_versions(old_md, new_md, feedback):
         for rid_old in list(removed):
             if SequenceMatcher(None, _norm(a[rid_old]['text']), _norm(b[rid_new]['text'])).ratio() >= .85:
                 renumbered.append({'from': rid_old, 'to': rid_new}); added.remove(rid_new); removed.remove(rid_old); break
-    return {'added': added, 'removed': removed, 'changed': changed, 'unchanged': unchanged,
+    before_ac = {ac['id']:ac for ac in acceptance_records(without_server_register(old_md))}
+    after_ac = {ac['id']:ac for ac in acceptance_records(without_server_register(new_md))}
+    impacted = set(added + removed + [r['id'] for r in changed])
+    for pair in renumbered: impacted.update((pair["from"],pair["to"]))
+    criteria_impact = []
+    for aid in sorted(before_ac.keys() | after_ac.keys()):
+        old = before_ac.get(aid,{})
+        new = after_ac.get(aid,{})
+        linked = set(old.get("requirement_ids",[])) | set(new.get("requirement_ids",[]))
+        edited = old.get("text") != new.get("text")
+        if edited or linked & impacted:
+            criteria_impact.append(dict(id=aid,requirements=sorted(linked),text_changed=edited,
+                reason="Criterion wording or links changed." if edited else "An explicitly linked requirement changed.",
+                before=old.get("text",""),after=new.get("text","")))
+    return {'criteria_impact':criteria_impact,'added': added, 'removed': removed, 'changed': changed, 'unchanged': unchanged,
             'possible_renumbering': renumbered,
             'note': 'Stable requirement IDs are compared by ID; text similarity >= .85 suggests renumbering. Review changes manually; scope sections need renewed approval.'}
 
 
-def install_traceability(app, store, get, *, nli_enabled=False):
+def install_traceability(app, store, get, *, nli_enabled=False, reviews_enabled=False):
     """Read-only routes; ownership is enforced by the /api/sessions/{sid}/... visitor middleware."""
     from fastapi import HTTPException
 
@@ -227,6 +241,7 @@ def install_traceability(app, store, get, *, nli_enabled=False):
         for item in result['citations']:
             source = index.sources[item['id']]
             item['quotations'] = [dict(quote=q, **locate(q, source, fuzzy_diagnostic=False)) for q in quotes]
+        result['reviews_enabled'] = reviews_enabled
         result['nli_enabled'] = nli_enabled
         return result
 

@@ -34,15 +34,20 @@ class LocalNLI:
                                           providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.model.get_inputs()}
 
-    def __call__(self, premise, hypothesis):
+    def predict(self, premise, hypothesis):
         import numpy as np
         e = self.tokenizer.encode(premise,hypothesis)
         if len(e.ids) > 512 or not premise.strip() or not hypothesis.strip():
-            return "abstain"
+            return "abstain", 0.0
         fields = dict(input_ids=e.ids,attention_mask=e.attention_mask,token_type_ids=e.type_ids)
         inputs = {k:np.asarray([v],dtype=np.int64) for k,v in fields.items() if k in self.inputs}
         scores = self.model.run(None,inputs)[0][0]
-        return self.labels[str(int(np.argmax(scores)))].lower() if np.isfinite(scores).all() else "abstain"
+        if not np.isfinite(scores).all():return "abstain",0.0
+        ranked=np.argsort(scores)
+        return self.labels[str(int(ranked[-1]))].lower(),float(scores[ranked[-1]]-scores[ranked[-2]])
+
+    def __call__(self,premise,hypothesis):
+        return self.predict(premise,hypothesis)[0]
 
 
 @lru_cache(maxsize=1)

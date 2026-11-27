@@ -44,6 +44,7 @@ def local_groups(feedback):
     by_id = {r["id"]: r for r in uploaded}
     groups = list(grouped.items())
     method = "Saved demo topic."
+    related = {}
     clusters = []
     if uploaded:
         folder = local_model_dir("minilm","PRODUCTSENSE_LOCAL_ENCODER_DIR")
@@ -54,6 +55,11 @@ def local_groups(feedback):
                 with slot:
                     scores = load_encoder(folder).similarities(uploaded)
                 clusters = complete_link(uploaded,scores,.55)
+                from .theme_links import cluster
+                candidates = cluster(uploaded,scores,"complete",.45,.20,.25)
+                for group in clusters:
+                    extra = sorted({b for c in candidates if set(c).intersection(group) for b in c if b not in group})
+                    for key in group: related[key] = extra
                 method = "Local sentence-embedding suggestions (MiniLM). Inspect group membership before approval."
             except (ImportError, OSError, ValueError, RuntimeError):
                 method = "Wording-based fallback. The optional encoder or its input window was unavailable."
@@ -66,6 +72,7 @@ def local_groups(feedback):
         groups.append((title, rows))
     return [{'title': title, 'problem': 'Reported needs concerning ' + title.lower() + '. Validate a current reproduction and the affected user segment before choosing a solution.',
              'evidence_ids': [row['id'] for row in rows],
+             'related_candidates': related.get(rows[0]['id'], []),
              'grouping_method': method if not rows[0].get('topic') else 'Saved demo topic.',
              'assumptions': ['Current demand, representativeness and implementation effort are unverified.']}
             for title, rows in groups]

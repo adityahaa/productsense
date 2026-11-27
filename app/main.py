@@ -225,7 +225,12 @@ def create_app(data_dir: Path | None = None, *, public_demo: bool = False, servi
     if nli_folder:
         from .nli import install_nli
         install_nli(app, get, nli_folder)
-    install_traceability(app,store,get, nli_enabled=bool(nli_folder))
+    if not public_demo:
+        from .review_decisions import install_reviews
+        install_reviews(app,store,get,nli_folder)
+        from .priorities import install_priorities
+        install_priorities(app,store,get)
+    install_traceability(app,store,get, nli_enabled=bool(nli_folder), reviews_enabled=not public_demo)
     install_traceability_csv(app,get)
     install_ledger_route(app,get)
     research_available = install_research(app, public_demo)

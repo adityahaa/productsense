@@ -21,3 +21,5 @@ The next milestone is claim-level review. Start with the private blank developme
 
 The final packaged CSV was exercised in Chrome 158.0.8127.88 on the new environment. All five desktop/mobile screens loaded, Markdown and Word downloaded, and browser.json recorded the actual contradiction suggestion and zero cloud calls. A further regression check covers Unicode lowercase expansion in source offsets. The historical checksum verifier matched 717 records with zero problems. A Windows pyreadline3 console-cleanup warning appeared after one single-test process had finished; its test assertion passed.
 Release verification passed all 27 active Python tests, including the archived approval/export smoke test, and all three frontend suites. The rebuilt allowlist ZIP verified 82 entries. The original study_v2 checksum check matched 717 records.
+
+28 November: see REVIEW_MILESTONE.md for version-bound reviews, clause evaluation, prioritization, local generation trials, historical test diagnoses and the next work.

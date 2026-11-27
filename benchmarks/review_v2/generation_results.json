@@ -1,0 +1,42 @@
+{
+  "smol-invoices": {
+    "elapsed_seconds": 20.47,
+    "characters": 0,
+    "exact_headings": 0,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  },
+  "smol-drafts": {
+    "elapsed_seconds": 9.36,
+    "characters": 0,
+    "exact_headings": 0,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  },
+  "qwen-invoices": {
+    "elapsed_seconds": 19.52,
+    "characters": 0,
+    "exact_headings": 0,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  },
+  "qwen-drafts": {
+    "elapsed_seconds": 22.92,
+    "characters": 0,
+    "exact_headings": 0,
+    "expected_headings": 15,
+    "cited_ids": [],
+    "unknown_ids": [],
+    "ac_to_r_links": 0,
+    "exit": 0
+  }
+}

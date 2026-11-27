@@ -18,6 +18,12 @@ class Store:
             CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, data TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, data TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS calls(id INTEGER PRIMARY KEY, session_id TEXT, day TEXT);''')
+        self.conn.execute("""CREATE TABLE IF NOT EXISTS evidence_decisions(
+            id INTEGER PRIMARY KEY, sid TEXT NOT NULL, rid TEXT NOT NULL, version INTEGER NOT NULL,
+            revision INTEGER NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, decision TEXT NOT NULL)""")
+        self.conn.execute("CREATE INDEX IF NOT EXISTS decisions_for_requirement ON evidence_decisions(sid,rid,id)")
+        self.conn.execute("""CREATE TABLE IF NOT EXISTS priority_estimates(id INTEGER PRIMARY KEY,sid TEXT NOT NULL,
+            op TEXT NOT NULL,revision INTEGER NOT NULL,entry TEXT NOT NULL)""")
         columns = {row[1] for row in self.conn.execute('PRAGMA table_info(calls)')}
         for name, definition in {'task': "TEXT DEFAULT 'unknown'", 'model': 'TEXT',
                 'status': "TEXT DEFAULT 'legacy_attempt'", 'created_utc': 'TEXT',

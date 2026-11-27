@@ -26,7 +26,7 @@ def install(app,store,workflow,public=False):
             try:
                 if store.get(sid).get('status')=='running':continue
             except KeyError:pass
-            for table,column in [('document_versions','session_id'),('analysis_edits','session_id'),('sessions','id')]:
+            for table,column in [('priority_estimates','sid'),('evidence_decisions','sid'),('document_versions','session_id'),('analysis_edits','session_id'),('sessions','id')]:
                 store.conn.execute(f'DELETE FROM {table} WHERE {column}=?',(sid,))
             store.conn.execute('DELETE FROM visitor_owners WHERE sid=?',(sid,))
             # SqliteSaver owns its schema; delete only this expired visitor thread.

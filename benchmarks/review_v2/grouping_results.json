@@ -1,0 +1,97 @@
+{
+  "protocol": "96 settings, select highest mean task F1 passing both dev guards. Require no decrease in precision or recall on either validation task before enabling automatic merges.",
+  "baseline": {
+    "method": "complete",
+    "threshold": 0.55,
+    "lexical": 0,
+    "relative": 0
+  },
+  "selected": {
+    "method": "complete",
+    "threshold": 0.45,
+    "lexical": 0.2,
+    "relative": 0.25
+  },
+  "eligible": 2,
+  "dev_before": {
+    "feature_request": {
+      "tp": 5,
+      "fp": 13,
+      "fn": 30,
+      "tn": 1302,
+      "p": 0.2777777777777778,
+      "r": 0.14285714285714285,
+      "f1": 0.18867924528301888
+    },
+    "problem_report": {
+      "tp": 12,
+      "fp": 26,
+      "fn": 76,
+      "tn": 1236,
+      "p": 0.3157894736842105,
+      "r": 0.13636363636363635,
+      "f1": 0.19047619047619047
+    }
+  },
+  "dev_after": {
+    "feature_request": {
+      "tp": 5,
+      "fp": 13,
+      "fn": 30,
+      "tn": 1302,
+      "p": 0.2777777777777778,
+      "r": 0.14285714285714285,
+      "f1": 0.18867924528301888
+    },
+    "problem_report": {
+      "tp": 13,
+      "fp": 21,
+      "fn": 75,
+      "tn": 1241,
+      "p": 0.38235294117647056,
+      "r": 0.14772727272727273,
+      "f1": 0.21311475409836064
+    }
+  },
+  "validation_before": {
+    "feature_request": {
+      "tp": 9,
+      "fp": 12,
+      "fn": 41,
+      "tn": 1288,
+      "p": 0.42857142857142855,
+      "r": 0.18,
+      "f1": 0.2535211267605634
+    },
+    "problem_report": {
+      "tp": 10,
+      "fp": 10,
+      "fn": 60,
+      "tn": 1270,
+      "p": 0.5,
+      "r": 0.14285714285714285,
+      "f1": 0.2222222222222222
+    }
+  },
+  "validation_after": {
+    "feature_request": {
+      "tp": 10,
+      "fp": 14,
+      "fn": 40,
+      "tn": 1286,
+      "p": 0.4166666666666667,
+      "r": 0.2,
+      "f1": 0.2702702702702703
+    },
+    "problem_report": {
+      "tp": 12,
+      "fp": 12,
+      "fn": 58,
+      "tn": 1268,
+      "p": 0.5,
+      "r": 0.17142857142857143,
+      "f1": 0.2553191489361702
+    }
+  },
+  "enable_automatic": false
+}

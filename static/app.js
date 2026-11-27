@@ -93,7 +93,9 @@ function render() {
   bindDrop();
   if(typeof renderChanges==="function")renderChanges();
   applyPublicMode();
+  if(current==='opportunities' && session && !config.public_demo && typeof mountPriority==='function')mountPriority();
   if(typeof renderLedgerPreview==='function')renderLedgerPreview(current);
+  if(current==='feedback' && !config.public_demo && typeof mountWorkspaces==='function')mountWorkspaces();
   if(current==='evidence'&&typeof researchPanel==='function')researchPanel();
 }
 async function perform(action) {
