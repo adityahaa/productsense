@@ -1,0 +1,28 @@
+{
+  "seconds": 11.125,
+  "counts": {
+    "feature_request": {
+      "related_pairs": 35,
+      "below_merge_threshold": 30,
+      "queries_with_peer": 35,
+      "dense_hit1": 13,
+      "dense_hit3": 20,
+      "hybrid_hit1": 13,
+      "hybrid_hit3": 21,
+      "cross_hit1": 14,
+      "cross_hit3": 21
+    },
+    "problem_report": {
+      "related_pairs": 88,
+      "below_merge_threshold": 69,
+      "lost_by_linkage": 7,
+      "queries_with_peer": 63,
+      "dense_hit1": 31,
+      "dense_hit3": 44,
+      "hybrid_hit1": 31,
+      "hybrid_hit3": 45,
+      "cross_hit1": 32,
+      "cross_hit3": 49
+    }
+  }
+}

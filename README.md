@@ -131,3 +131,5 @@ tests/test_public_demo.py  repository-level archive smoke test
 Further work can evaluate evidence-to-requirement support with a labeled review set, compare local and Gemini grouping on the same sample, and exercise interrupted-session recovery through the browser.
 
 [November 28 local review update and benchmark results](REVIEW_MILESTONE.md)
+
+[Local intelligence update: report reranking, source-bound proposal writing, clause review and dependency impact](docs/INTELLIGENCE.md)

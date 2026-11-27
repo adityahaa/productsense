@@ -36,7 +36,7 @@ function compareCard(C){
   const changed=C.changed.map(c=>`<li><strong>${esc(c.id)}</strong>${c.text_changed?' text changed':''}${c.evidence_added.length?'; evidence added: '+ids(c.evidence_added):''}${c.evidence_removed.length?'; evidence removed: '+ids(c.evidence_removed):''}${c.acceptance_added.length||c.acceptance_removed.length?'; acceptance links changed':''}${c.new_flags.length?'; new flags: '+ids(c.new_flags):''}</li>`).join('');
   return `<section class="card"><div class="card-header"><div><h2>Version comparison</h2><p>Version ${esc(C.from.id)} (${esc(C.from.origin)}) to ${esc(C.to.id)} (${esc(C.to.origin)}). Scope changes need renewed approval.</p></div></div>
   <p>Added: ${ids(C.added)} &middot; Removed: ${ids(C.removed)} &middot; Unchanged: ${C.unchanged.length}</p>${C.possible_renumbering.length?'<p>Possible renumbering: '+C.possible_renumbering.map(r=>esc(r.from)+' &rarr; '+esc(r.to)).join(', ')+'</p>':''}
-  ${changed?'<ul>'+changed+'</ul>':'<p class="tiny muted">No requirement-level changes.</p>'}${impact?'<h3>Acceptance criteria to revisit</h3><ul>'+impact+'</ul>':''}</section>`;
+  ${changed?'<ul>'+changed+'</ul>':'<p class="tiny muted">No requirement-level changes.</p>'}${impact?'<h3>Acceptance criteria to revisit</h3><ul>'+impact+'</ul>':''}${(C.dependency_impact||[]).length?'<h3>Dependent requirements to revisit</h3><ul>'+C.dependency_impact.map(r=>'<li>'+r.path.map(esc).join(' → ')+'</li>').join('')+'</ul>':''}</section>`;
 }
 function traceScreen(){
   let html=intro('05 / Traceability','Requirement traceability','Requirement-to-evidence matrix with candidate flags. A cited ID or shared vocabulary does not prove the source supports the requirement.')+workflow()+banners();

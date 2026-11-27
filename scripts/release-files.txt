@@ -107,3 +107,17 @@ benchmarks/review_v2/grouping.py
 benchmarks/review_v2/grouping_results.json
 benchmarks/review_v2/swap_results.json
 benchmarks/review_v2/swaps.py
+app/report_search.py
+app/impact.py
+app/bound_draft.py
+tests/test_intelligence.py
+docs/INTELLIGENCE.md
+benchmarks/intelligence/bound_results.json
+benchmarks/intelligence/bound_results_v2.json
+benchmarks/intelligence/bound_trial.py
+benchmarks/intelligence/controls.json
+benchmarks/intelligence/controls.py
+benchmarks/intelligence/diagnose.py
+benchmarks/intelligence/domain.json
+benchmarks/intelligence/group.json
+benchmarks/intelligence/models.py

@@ -17,6 +17,23 @@ async function mountDecisionReview(host, base, hasModel) {
     '<label>Proposed correction<textarea name="correction" maxlength="1500"></textarea></label>'+
     '<button class="btn btn-secondary">Save review</button><p role="status"></p></form>'+
     '<h4>Review history</h4><ul data-history>'+history(state)+'</ul>';
+  function suggestion(label,endpoint,format){
+    const button=document.createElement('button'),message=document.createElement('p');
+    button.type='button';button.className='btn btn-secondary';button.textContent=label;
+    box.append(button,message);message.setAttribute('role','status');
+    button.onclick=async()=>{button.disabled=true;message.textContent='Computing locally…';
+      try{const result=await api(base+endpoint,{method:'POST'});
+        if(result.version!==state.version)throw Error('Version changed. Reopen the review.');
+        message.textContent=format(result);
+      }catch(error){message.textContent=error.message;}finally{button.disabled=false;}
+    };
+  }
+  for(const id of state.report_sources||[])suggestion('Find reports related to '+id,'similar-reports/'+encodeURIComponent(id),r=>
+    r.reports.map(x=>x.id+' · '+x.text).join(' | ')||'No other candidate reports.');
+  for(const id of state.writer_sources||[])suggestion('Draft a proposal from '+id,'proposal/'+encodeURIComponent(id),
+    r=>'Proposal: '+r.requirement+' ['+r.source_id+'] · Acceptance: '+r.acceptance+' · Source assigned by the server. Semantic support awaits review.');
+  if(state.neighbours_enabled)suggestion('Find related requirements','neighbours',r=>r.candidates.length?
+    'Closest wording by local embedding: '+r.candidates.map(x=>x.id).join(', ')+'. Inspect these for possible impact.':'No other requirements.');
   let previous=state.history[0]?.id||0;
   const form=box.querySelector('form');
   form.onsubmit=async e=>{

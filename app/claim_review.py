@@ -18,16 +18,29 @@ def get_claim(current,rid):
 
 
 def clause_check(claim,sources,unknown,predict):
-    parts=[s.strip() for s in BOUNDARY.split(claim) if s.strip()]
+    # Preserve an entire cited statement before attempting to split its internal conditions.
+    # Only detach an additional sentence when it explicitly names an independent subject.
+    standalone = re.fullmatch(r"(.+);\s*((?:the |a |an )[\w -]+? (?:must|shall|should|may|will) .+)",claim,re.I)
+    normalize = lambda text: " ".join(text.strip().rstrip(".;").split())
+    literal = {normalize(t) for t in sources.values()}
+    isolated = standalone is not None and normalize(standalone[1]) in literal
+    if normalize(claim) in literal:
+        parts=[claim.strip()]
+    elif isolated:
+        parts=[standalone[1].strip(),standalone[2].strip()]
+    else:
+        parts=[s.strip() for s in BOUNDARY.split(claim) if s.strip()]
     if not parts or not sources or unknown or len(parts)>8 or len(sources)*len(parts)>24:
         return {"status":"abstain","reason":"Missing or unknown evidence, or too many comparisons. Review a smaller, explicitly cited requirement.","clauses":[]}
-    if len(parts)>1 and re.search(r'\b(if|unless|except|only when|provided that)\b',claim,re.I):
+    if not isolated and len(parts)>1 and re.search(r'\b(if|unless|except|only when|provided that)\b',claim,re.I):
         return {"status":"abstain","reason":"The scope of a shared condition across clauses requires human interpretation.","clauses":[]}
     results=[]
     for part in parts:
         votes=[]
         for key,text in sources.items():
-            if re.search(r'\b(and|or)\b',part,re.I):
+            if normalize(part)==normalize(text) and (isolated or re.search(r'\b(and|or|if|unless)\b',part,re.I)):
+                label,reason='entailment','This clause restates the complete cited statement; its current applicability requires review.'
+            elif re.search(r'\b(and|or)\b',part,re.I):
                 label,reason="abstain","A coordinated statement remains. Split the requirement or review its scope."
             else:
                 label,margin=predict(text,part)

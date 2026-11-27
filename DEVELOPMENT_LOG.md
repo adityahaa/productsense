@@ -23,3 +23,5 @@ The final packaged CSV was exercised in Chrome 158.0.8127.88 on the new environm
 Release verification passed all 27 active Python tests, including the archived approval/export smoke test, and all three frontend suites. The rebuilt allowlist ZIP verified 82 entries. The original study_v2 checksum check matched 717 records.
 
 28 November: see REVIEW_MILESTONE.md for version-bound reviews, clause evaluation, prioritization, local generation trials, historical test diagnoses and the next work.
+
+[Local intelligence update: report reranking, source-bound proposal writing, clause review and dependency impact](docs/INTELLIGENCE.md)

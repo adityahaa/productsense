@@ -192,17 +192,20 @@ def compare_versions(old_md, new_md, feedback):
     after_ac = {ac['id']:ac for ac in acceptance_records(without_server_register(new_md))}
     impacted = set(added + removed + [r['id'] for r in changed])
     for pair in renumbered: impacted.update((pair["from"],pair["to"]))
+    from .impact import downstream
+    dependencies=downstream(new_md,impacted)
+    affected={r["id"] for r in dependencies}
     criteria_impact = []
     for aid in sorted(before_ac.keys() | after_ac.keys()):
         old = before_ac.get(aid,{})
         new = after_ac.get(aid,{})
         linked = set(old.get("requirement_ids",[])) | set(new.get("requirement_ids",[]))
         edited = old.get("text") != new.get("text")
-        if edited or linked & impacted:
+        if edited or linked & (impacted|affected):
             criteria_impact.append(dict(id=aid,requirements=sorted(linked),text_changed=edited,
-                reason="Criterion wording or links changed." if edited else "An explicitly linked requirement changed.",
+                reason="Criterion wording or links changed." if edited else ("An explicitly linked requirement changed." if linked & impacted else "Depends on a changed requirement."),
                 before=old.get("text",""),after=new.get("text","")))
-    return {'criteria_impact':criteria_impact,'added': added, 'removed': removed, 'changed': changed, 'unchanged': unchanged,
+    return {'dependency_impact':dependencies,'criteria_impact':criteria_impact,'added': added, 'removed': removed, 'changed': changed, 'unchanged': unchanged,
             'possible_renumbering': renumbered,
             'note': 'Stable requirement IDs are compared by ID; text similarity >= .85 suggests renumbering. Review changes manually; scope sections need renewed approval.'}
 

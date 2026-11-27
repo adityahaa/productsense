@@ -1,0 +1,66 @@
+[
+  {
+    "model": "smol",
+    "case": "invoices",
+    "seconds": 6.33,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "smol",
+    "case": "invoices",
+    "seconds": 6.11,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "smol",
+    "case": "drafts",
+    "seconds": 3.08,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "smol",
+    "case": "drafts",
+    "seconds": 2.41,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "invoices",
+    "seconds": 4.25,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "invoices",
+    "seconds": 4.41,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "drafts",
+    "seconds": 4.31,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "drafts",
+    "seconds": 3.89,
+    "result": {
+      "error": "JSONDecodeError"
+    }
+  }
+]

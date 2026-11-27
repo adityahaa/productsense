@@ -1,0 +1,56 @@
+{
+  "seconds": 13.609000000054948,
+  "counts": {
+    "alternative": {
+      "neutral": 40,
+      "entailment": 2,
+      "contradiction": 82
+    },
+    "baseline by subtype: Composit-Negation": {
+      "neutral": 5,
+      "contradiction": 3
+    },
+    "baseline by subtype: Forbid-stop": {
+      "entailment": 1,
+      "neutral": 5,
+      "contradiction": 3
+    },
+    "identity control": {
+      "entailment": 32
+    },
+    "unsupported duration control": {
+      "contradiction": 4,
+      "neutral": 28
+    },
+    "baseline by subtype: Input\u2013output": {
+      "neutral": 2,
+      "contradiction": 6
+    },
+    "abstention reasons": {
+      "Input exceeded the model window or raw class scores were too close.": 9,
+      "A coordinated statement remains. Split the requirement or review its scope.": 48,
+      "The scope of a shared condition across clauses requires human interpretation.": 2
+    },
+    "baseline by subtype: output-output": {
+      "neutral": 7,
+      "contradiction": 1
+    },
+    "baseline by subtype: Start-forbid": {
+      "contradiction": 6,
+      "neutral": 2
+    },
+    "baseline by subtype: TwoFrequencies": {
+      "neutral": 5,
+      "entailment": 1,
+      "contradiction": 3
+    },
+    "baseline by subtype: Negation": {
+      "contradiction": 4
+    },
+    "baseline by subtype: unspecified": {
+      "neutral": 21,
+      "contradiction": 47,
+      "entailment": 2
+    }
+  }
+}

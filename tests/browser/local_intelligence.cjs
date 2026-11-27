@@ -77,6 +77,14 @@ const assert = require('node:assert/strict');
     await details.locator('[name=rationale]').fill('Synthetic QA: confirm the intended invoice action.');
     await details.getByText('Save review',{exact:true}).click();
     await details.getByText(/Review saved for version/).waitFor();
+    await details.getByRole('button',{name:'Find related requirements'}).click();
+    await details.getByText(/Closest wording by local embedding/).waitFor();
+    if(process.env.TEST_LOCAL_WRITER){
+      await details.getByRole('button',{name:'Find reports related to F1'}).click();
+      await details.getByRole('status').filter({hasText:/F3/}).waitFor();
+      await details.getByRole('button',{name:'Draft a proposal from F1'}).click();
+      await details.getByText(/Source assigned by the server/).waitFor({timeout:125000});
+    }
     await shot('06-local-model');
     await page.setViewportSize({width:390,height:844});
     for (const tab of ['feedback','opportunities','editor','evidence','traceability']) {

@@ -1,0 +1,98 @@
+[
+  {
+    "model": "smol",
+    "case": "invoices",
+    "seconds": 4.83,
+    "result": {
+      "source_id": "F1",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "The auditor wants to download invoices in CSV format.",
+      "acceptance": "The auditor will download invoices in CSV format."
+    }
+  },
+  {
+    "model": "smol",
+    "case": "invoices",
+    "seconds": 5.05,
+    "result": {
+      "source_id": "F2",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "The analyst needs column headers in downloaded invoice records.",
+      "acceptance": "The analyst should have access to column headers in downloaded invoice records."
+    }
+  },
+  {
+    "model": "smol",
+    "case": "drafts",
+    "seconds": 3.61,
+    "result": {
+      "source_id": "F1",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "Ensure that the local draft is preserved and not uploaded to the cloud.",
+      "acceptance": "Accepted"
+    }
+  },
+  {
+    "model": "smol",
+    "case": "drafts",
+    "seconds": 2.62,
+    "result": {
+      "source_id": "F2",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "A draft should stay on this device until I choose to send it.",
+      "acceptance": "Accepted"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "invoices",
+    "seconds": 4.67,
+    "result": {
+      "source_id": "F1",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "The auditor wants to download invoices in CSV format.",
+      "acceptance": "The auditor should be able to download invoices in CSV format."
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "invoices",
+    "seconds": 4.48,
+    "result": {
+      "source_id": "F2",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "Column headers in downloaded invoice records",
+      "acceptance": "Column headers in downloaded invoice records"
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "drafts",
+    "seconds": 3.81,
+    "result": {
+      "source_id": "F1",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "When the connection drops, the draft should be automatically uploaded.",
+      "acceptance": "The draft should be automatically uploaded when the connection drops."
+    }
+  },
+  {
+    "model": "qwen",
+    "case": "drafts",
+    "seconds": 3.39,
+    "result": {
+      "source_id": "F2",
+      "provenance": "PM proposal pending review",
+      "semantic_status": "unassessed",
+      "requirement": "The draft should remain on this device until I choose to send it.",
+      "acceptance": "The draft should be retained on the device until I decide to send it."
+    }
+  }
+]
